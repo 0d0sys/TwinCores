@@ -109,7 +109,17 @@ Rainmeter config-path stability.
 28. Detached background processes: `cmd /c start` fails silently and wscript/VBS is
     disabled on this Win11 build — use the python Popen DETACHED_PROCESS launcher
     pattern (`canvas-bridge-launch.py`).
-29. ffmpeg is installed portable at `%USERPROFILE%\ffmpeg\ffmpeg-9.0.2-essentials_build\bin`
+29. **RunCommand NEVER auto-executes its Parameter** — the plugin takes no action
+    unless triggered with `[!CommandMeasure <Measure> "Run"]`. A bare measure
+    silently does nothing forever (this killed the canvas-bridge auto-launch for
+    days: the bridge only ever ran because it was started manually during setup).
+    Self-trigger: `OnUpdateAction=[!CommandMeasure MeasureBridge "Run"]` +
+    `UpdateDivider=-1` for once-per-refresh execution.
+30. Rainmeter.exe bangs from Git Bash must NOT contain `[...]` brackets
+    (`'[!Refresh X]'` gets parsed as a config path — it even litters junk folders
+    like `C:\Program Files\Rainmeter\[!DeactivateConfig`). Pass
+    `'!Refresh' 'Config\Name'` without brackets.
+31. ffmpeg is installed portable at `%USERPROFILE%\ffmpeg\ffmpeg-9.0.2-essentials_build\bin`
     (banner/GIF tooling).
 
 ## SKILLS
