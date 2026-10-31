@@ -119,6 +119,10 @@ Rainmeter config-path stability.
     (`'[!Refresh X]'` gets parsed as a config path — it even litters junk folders
     like `C:\Program Files\Rainmeter\[!DeactivateConfig`). Pass
     `'!Refresh' 'Config\Name'` without brackets.
+32. WNP stale state (cached title + Status=0) self-heals in CanvasWatch.lua:
+    refresh the Art skin to re-init the plugin measures; state persists via
+    @Resources/Data/wnp-heal.txt (10s trigger, 120s cooldown, 3 attempts, resets
+    after 30 min healthy). Exhausted budget shows 'WNP STALE - SEE LOG' on Idle.
 31. ffmpeg is installed portable at `%USERPROFILE%\ffmpeg\ffmpeg-9.0.2-essentials_build\bin`
     (banner/GIF tooling).
 

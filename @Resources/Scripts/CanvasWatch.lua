@@ -2,6 +2,11 @@
 -- port 8795) and toggles the Art panel between the video stage
 -- (WebView2 measure) and the album-cover fallback.
 -- Poll cadence ~4 s; staleness guard per bookmark fact 31.
+-- Round 15: WNP stale-state auto-heal (bookmark fact 32): if a cached
+-- track title exists but the WNP player connection reports dead
+-- (Status=0) for STALE_AFTER seconds, refresh the Art skin to
+-- re-init the plugin measures. Cooldown + attempt cap persist across
+-- the refresh itself via @Resources/Data/wnp-heal.txt.
 
 local pollEvery = 4
 local tick = 0
@@ -9,8 +14,59 @@ local pending = false
 local pendingAt = 0
 local lastState = -1
 
+-- auto-heal config
+local STALE_AFTER = 10      -- seconds of title-but-no-player before healing
+local COOLDOWN = 120        -- min seconds between heal attempts
+local MAX_HEALS = 3         -- attempts before waving the flag
+local HEAL_WINDOW = 1800    -- attempts reset after 30 min of health
+
+local staleTicks = 0
+local healCount = 0
+local lastHeal = 0
+local lastIdleText = nil
+
+local DATA = 'C:/Users/YOU/Documents/Rainmeter/Skins/TwinCores/@Resources/Data/'
+
+local function logLine(...)
+  local fh = io.open(DATA .. 'canvaswatch-debug.txt', 'a')
+  if fh then
+    fh:write(os.date('%H:%M:%S'), ' ', ...)
+    fh:write("\n")
+    fh:close()
+  end
+end
+
+local function readHealState()
+  local fh = io.open(DATA .. 'wnp-heal.txt', 'r')
+  if not fh then return 0, 0 end
+  local c, t = fh:read('*n', '*n')
+  fh:close()
+  return c or 0, t or 0
+end
+
+local function writeHealState()
+  local fh = io.open(DATA .. 'wnp-heal.txt', 'w')
+  if fh then
+    fh:write(healCount, ' ', lastHeal, "\n")
+    fh:close()
+  end
+end
+
+local function setIdleText(text)
+  if text == lastIdleText then return end
+  lastIdleText = text
+  SKIN:Bang('!SetOption', 'Idle', 'Text', text)
+  SKIN:Bang('!UpdateMeter', 'Idle')
+  SKIN:Bang('!Redraw')
+end
+
 function Initialize()
   lastState = -1
+  staleTicks = 0
+  healCount, lastHeal = readHealState()
+  -- long stretch of health (or ancient state file) -> fresh budget
+  if os.time() - lastHeal > HEAL_WINDOW then healCount = 0 end
+  lastIdleText = nil
 end
 
 function Polled()
@@ -23,11 +79,7 @@ function Polled()
   if active ~= lastState then
     local wv = SKIN:GetMeasure('MeasureWebView')
     local wvstate = wv and wv:GetValue() or -99
-    local fh = io.open('C:/Users/YOU/Documents/Rainmeter/Skins/TwinCores/@Resources/Data/canvaswatch-debug.txt', 'a')
-    if fh then
-      fh:write(os.date('%H:%M:%S'), ' FLIP active=', active, ' from=', lastState, ' webview-state=', wvstate, ' url=', url:sub(1, 60), "\n")
-      fh:close()
-    end
+    logLine('FLIP active=', active, ' from=', lastState, ' webview-state=', wvstate, ' url=', url:sub(1, 60))
   end
   if active ~= lastState then
     lastState = active
@@ -51,5 +103,41 @@ function Update()
     pending = true
     pendingAt = tick
     SKIN:Bang('!CommandMeasure', 'MeasureCanvasPoll', 'Run')
+  end
+
+  -- --- WNP stale detection / auto-heal ---
+  local title = SKIN:GetMeasure('MeasureTitle')
+  local status = SKIN:GetMeasure('MeasureStatus')
+  local titleStr = title and title:GetStringValue() or ''
+  local statusVal = status and status:GetValue() or 0
+  local mismatch = (titleStr ~= '' and statusVal == 0) and 1 or 0
+
+  if mismatch == 0 then
+    staleTicks = 0
+    if statusVal > 0 and healCount > 0 then
+      -- connection is healthy again: restore the full heal budget
+      healCount = 0
+      lastHeal = 0
+      writeHealState()
+    end
+    setIdleText('NOTHING PLAYING')
+  else
+    staleTicks = staleTicks + 1
+    if staleTicks >= STALE_AFTER
+       and os.time() - lastHeal >= COOLDOWN
+       and healCount < MAX_HEALS then
+      healCount = healCount + 1
+      lastHeal = os.time()
+      writeHealState()
+      logLine('HEAL attempt ', healCount, '/', MAX_HEALS,
+              ' (title="', titleStr:sub(1, 40), '" status=0 for ', staleTicks, 's)')
+      -- refresh re-inits the WNP plugin measures; Lua state reloads
+      -- from wnp-heal.txt (cooldown + budget survive the refresh)
+      SKIN:Bang('!Refresh')
+      return
+    end
+    if staleTicks >= STALE_AFTER and healCount >= MAX_HEALS then
+      setIdleText('WNP STALE - SEE LOG')
+    end
   end
 end
