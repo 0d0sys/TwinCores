@@ -16,6 +16,16 @@ local function num(v, d)
   return n or d
 end
 
+-- themed bioluminescence (Live* variables in Watershed.inc); fall back to
+-- the original world colors if a variable is missing so the Lua never dies
+local function col(v, d)
+  local s = SKIN:GetVariable(v)
+  if s and s ~= '' then return s end
+  return d
+end
+
+local flyCore, flyHalo, moteCore, moteHalo, streakCol, pulseCore, pulseHalo
+
 local function rr(a, b) return a + math.random() * (b - a) end
 
 function Initialize()
@@ -40,6 +50,14 @@ function Initialize()
     streaks[i] = { x = rr(s1, s2), y = rr(sy1, sy2), len = rr(26, 64), v = rr(0.8, 1.7) }
   end
   pulseX = px1
+
+  flyCore = col('LiveFlyCore', '216,255,190')
+  flyHalo = col('LiveFlyHalo', '150,220,160')
+  moteCore = col('LiveMoteCore', '190,232,255')
+  moteHalo = col('LiveMoteHalo', '140,200,235')
+  streakCol = col('LiveStreak', '140,200,205')
+  pulseCore = col('LivePulseCore', '255,244,200')
+  pulseHalo = col('LivePulseHalo', '255,220,150')
 end
 
 function Update()
@@ -58,10 +76,10 @@ function Update()
     local r1 = string.format('%.1f', fl.r)
     SKIN:Bang('!SetOption', 'Fly' .. i, 'Shape',
       'Ellipse ' .. xi .. ',' .. yi .. ',' .. r1 ..
-      ' | Fill Color 216,255,190,' .. a .. ' | StrokeWidth 0')
+      ' | Fill Color ' .. flyCore .. ',' .. a .. ' | StrokeWidth 0')
     SKIN:Bang('!SetOption', 'Fly' .. i, 'Shape2',
       'Ellipse ' .. xi .. ',' .. yi .. ',' .. string.format('%.1f', fl.r * 4) ..
-      ' | Fill Color 150,220,160,' .. math.floor(a / 7 + 6) .. ' | StrokeWidth 0')
+      ' | Fill Color ' .. flyHalo .. ',' .. math.floor(a / 7 + 6) .. ' | StrokeWidth 0')
   end
 
   -- plankton: marine snow drifting down in the deep, never blinking
@@ -73,10 +91,10 @@ function Update()
     local xi, yi = math.floor(m.x), math.floor(m.y)
     SKIN:Bang('!SetOption', 'Mote' .. i, 'Shape',
       'Ellipse ' .. xi .. ',' .. yi .. ',' .. string.format('%.1f', m.r) ..
-      ' | Fill Color 190,232,255,' .. a .. ' | StrokeWidth 0')
+      ' | Fill Color ' .. moteCore .. ',' .. a .. ' | StrokeWidth 0')
     SKIN:Bang('!SetOption', 'Mote' .. i, 'Shape2',
       'Ellipse ' .. xi .. ',' .. yi .. ',' .. string.format('%.1f', m.r * 3.2) ..
-      ' | Fill Color 140,200,235,' .. math.floor(a / 8 + 4) .. ' | StrokeWidth 0')
+      ' | Fill Color ' .. moteHalo .. ',' .. math.floor(a / 8 + 4) .. ' | StrokeWidth 0')
   end
 
   -- flow streaks: run downstream through the crest, speed = load
@@ -87,7 +105,7 @@ function Update()
     local xa, ya, xb = math.floor(s.x), math.floor(s.y), math.floor(s.x + s.len)
     SKIN:Bang('!SetOption', 'Streak' .. i, 'Shape',
       'Line ' .. xa .. ',' .. ya .. ',' .. xb .. ',' .. ya ..
-      ' | Stroke Color 140,200,205,' .. a .. ' | StrokeWidth 1')
+      ' | Stroke Color ' .. streakCol .. ',' .. a .. ' | StrokeWidth 1')
   end
 
   -- the traveling pulse: one lit seed running source -> deep
@@ -97,7 +115,7 @@ function Update()
   local pa = math.floor(120 + 120 * pulseGlow + 60 * lv)
   local xi = math.floor(pulseX)
   SKIN:Bang('!SetOption', 'Pulse', 'Shape',
-    'Ellipse ' .. xi .. ',' .. py .. ',4 | Fill Color 255,244,200,' .. pa .. ' | StrokeWidth 0')
+    'Ellipse ' .. xi .. ',' .. py .. ',4 | Fill Color ' .. pulseCore .. ',' .. pa .. ' | StrokeWidth 0')
   SKIN:Bang('!SetOption', 'Pulse', 'Shape2',
-    'Ellipse ' .. xi .. ',' .. py .. ',14 | Fill Color 255,220,150,' .. math.floor(pa / 5) .. ' | StrokeWidth 0')
+    'Ellipse ' .. xi .. ',' .. py .. ',14 | Fill Color ' .. pulseHalo .. ',' .. math.floor(pa / 5) .. ' | StrokeWidth 0')
 end

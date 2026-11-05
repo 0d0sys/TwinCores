@@ -19,6 +19,19 @@ LineC=47,68,60
 GlassTop=28,40,35
 GlassBottom=16,25,21
 GlassAlpha=186
+
+; --- Live layer bioluminescence (theme-tinted; read by WatershedLive.lua) ---
+; Fireflies = forest source, plankton = deep, streaks = the crest current,
+; pulse = the traveling seed. Alpha math stays LUMEN-driven in the Lua -
+; only hues are themed here.
+LiveFlyCore=216,255,190
+LiveFlyHalo=150,220,160
+LiveMoteCore=190,232,255
+LiveMoteHalo=140,200,235
+LiveStreak=140,200,205
+LivePulseCore=255,244,200
+LivePulseHalo=255,220,150
+
 ; NOTE: gradient defs must be meter-local options (GlassFace=) in each
 ; panel meter - a global variable definition is not accepted as a
 ; LinearGradient source in this Rainmeter build.

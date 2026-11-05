@@ -25,7 +25,14 @@
         "LineC": "47,68,60",
         "GlassTop": "28,40,35",
         "GlassBottom": "16,25,21",
-        "GlassAlpha": "186"
+        "GlassAlpha": "186",
+        "LiveFlyCore": "216,255,190",
+        "LiveFlyHalo": "150,220,160",
+        "LiveMoteCore": "190,232,255",
+        "LiveMoteHalo": "140,200,235",
+        "LiveStreak": "140,200,205",
+        "LivePulseCore": "255,244,200",
+        "LivePulseHalo": "255,220,150"
       },
       "comms": {
         "Base": "6,8,12",
@@ -49,7 +56,14 @@
         "LineC": "40,52,92",
         "GlassTop": "24,32,64",
         "GlassBottom": "10,14,34",
-        "GlassAlpha": "182"
+        "GlassAlpha": "182",
+        "LiveFlyCore": "170,250,255",
+        "LiveFlyHalo": "0,180,230",
+        "LiveMoteCore": "255,180,235",
+        "LiveMoteHalo": "215,70,190",
+        "LiveStreak": "165,140,255",
+        "LivePulseCore": "235,250,255",
+        "LivePulseHalo": "110,225,255"
       },
       "comms": {
         "Base": "5,7,16",
@@ -73,7 +87,14 @@
         "LineC": "48,74,94",
         "GlassTop": "34,52,68",
         "GlassBottom": "16,26,38",
-        "GlassAlpha": "190"
+        "GlassAlpha": "190",
+        "LiveFlyCore": "205,255,235",
+        "LiveFlyHalo": "105,215,175",
+        "LiveMoteCore": "210,238,255",
+        "LiveMoteHalo": "135,195,242",
+        "LiveStreak": "150,205,238",
+        "LivePulseCore": "252,254,255",
+        "LivePulseHalo": "165,220,250"
       },
       "comms": {
         "Base": "8,13,19",
@@ -97,7 +118,14 @@
         "LineC": "76,60,52",
         "GlassTop": "48,38,33",
         "GlassBottom": "24,19,16",
-        "GlassAlpha": "184"
+        "GlassAlpha": "184",
+        "LiveFlyCore": "255,208,155",
+        "LiveFlyHalo": "232,125,68",
+        "LiveMoteCore": "242,165,152",
+        "LiveMoteHalo": "178,78,78",
+        "LiveStreak": "192,132,110",
+        "LivePulseCore": "255,241,205",
+        "LivePulseHalo": "255,186,105"
       },
       "comms": {
         "Base": "13,11,10",
