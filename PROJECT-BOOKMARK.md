@@ -11,9 +11,21 @@ Rainmeter config-path stability.
 
 ## CURRENT STATE
 - **Theme**: Pine Mist · Night — palette lives in `@Resources\Watershed.inc`
-  (Accent/Accent2/Accent3/Base/Panel/Glass*/TextC/DimC/LineC). Hot-switchable
-  alternates via the `lumosea-theme-factory` skill; run `@Resources\Scripts\tint-icons.py`
-  after ANY palette switch.
+  (Accent/Accent2/Accent3/Base/Panel/Glass*/TextC/DimC/LineC). Comms has a
+  SECOND live palette inside `variables.inc` (Text/Panel/PanelAlpha/Base/
+  SteelSoft/AzureEnergy → consumed by `common.inc`; the VoidCore/Champagne/
+  Ember color family there is dead, referenced by nothing active).
+  Hot-switchable themes are repo-resident now (the `lumosea-theme-factory`
+  skill is NOT installed in the Bionic harness):
+  `python @Resources\Scripts\theme-switch.py list|switch "<Name>"|restore|verify`
+  with palettes in `@Resources\Themes\palettes.json` (adding a theme = add a
+  JSON entry). It pre-flights (every key must match exactly once), backs up
+  raw bytes + SHA-256 manifest to `@Resources\Data\theme-backup\`, writes
+  ONLY palette lines (all other bytes come from the live file — no bridge
+  desync possible), auto-rolls-back on any post-write failure, runs
+  `tint-icons.py` and `!RefreshApp` on every switch/restore, and `restore`
+  verifies restored hashes (PASS/FAIL). Run `tint-icons.py` after ANY palette
+  change — the script now enforces this itself.
 - **Suite** (`Watershed\<Name>\<Name>.ini`, one skin per folder): Primary (Bionic
   launcher + load ring + stats), Secondary (Brave ring card), Art (Spotify big art +
   transport + Canvas video stage), Agenda (Sapline strand, click-and-type, dates,
@@ -38,6 +50,9 @@ Rainmeter config-path stability.
   `@Resources/Data/*` runtime state; `.gitattributes` is `* -text` to protect encodings.
 
 ## PENDING USER TESTS
+- Eyeball each theme live (Neon Abyss / Glacial Drift / Obsidian Ember via
+  `theme-switch.py switch`); check contrast on the ring, glass gradients, orb
+  cores and Comms labels — palettes were designed, not yet human-reviewed.
 - Inline typing on Agenda/Memos needs a real human click test (focus can't be automated).
 - LUMEN=LOAD idle-vs-load feel; drag by holding CTRL over the video stage; click video = play/pause.
 - If gauge needles lag/jump: check the log for TransformationMatrix errors first.
@@ -125,6 +140,14 @@ Rainmeter config-path stability.
     after 30 min healthy). Exhausted budget shows 'WNP STALE - SEE LOG' on Idle.
 31. ffmpeg is installed portable at `%USERPROFILE%\ffmpeg\ffmpeg-9.0.2-essentials_build\bin`
     (banner/GIF tooling).
+33. Python `re` with `(?m)`: `$` does NOT match before `\r` — on CRLF files
+    `^Key=value$` matches 0 times. Capture the `\r` as a group and re-emit it
+    on rewrite, or the line silently becomes LF.
+34. `colorsys.rgb_to_hsv` takes exactly 3 args — RGBA pixels must be sliced
+    (`rgb[:3]`) or tint scripts crash on the first non-transparent pixel.
+35. Theme switcher proof loop: hash files before any change; after restore,
+    hash again and require equality. PNG re-tint from `*-brand.png` originals
+    is pixel-deterministic but not byte-deterministic (PIL recompression).
 
 ## SKILLS
 - `lumosea-theme-factory` (global): palette contract, theme-template.inc,

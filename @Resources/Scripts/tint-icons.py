@@ -34,7 +34,7 @@ def read_palette():
 
 
 def hsv_of(rgb):
-    h, s, v = colorsys.rgb_to_hsv(*(c / 255 for c in rgb))
+    h, s, v = colorsys.rgb_to_hsv(*(c / 255 for c in rgb[:3]))  # drop alpha
     return h * 360, s, v
 
 
