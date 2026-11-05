@@ -10,7 +10,9 @@ Branding says Lumosea; internal folders keep the legacy `Watershed/` name for
 Rainmeter config-path stability.
 
 ## CURRENT STATE
-- **Theme**: Pine Mist · Night — palette lives in `@Resources\Watershed.inc`
+- **Theme**: currently **Glacial Drift** (user click-tested the full wheel via the
+  switcher on 2026-11-05 and landed here; Pine Mist · Night remains the locked
+  baseline in palettes.json) — palette lives in `@Resources\Watershed.inc`
   (Accent/Accent2/Accent3/Base/Panel/Glass*/TextC/DimC/LineC). Comms has a
   SECOND live palette inside `variables.inc` (Text/Panel/PanelAlpha/Base/
   SteelSoft/AzureEnergy → consumed by `common.inc`; the VoidCore/Champagne/

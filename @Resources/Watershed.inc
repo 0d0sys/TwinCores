@@ -7,30 +7,30 @@
 
 [Variables]
 ; --- Palette: PINE MIST - NIGHT (locked winner) ---
-Accent=95,158,138
-Accent2=119,148,166
-Accent3=163,147,94
-Base=10,16,14
-Panel=24,35,31
-TextC=226,235,229
-DimC=140,159,152
-LineC=47,68,60
+Accent=148,214,240
+Accent2=74,144,217
+Accent3=132,225,178
+Base=8,13,19
+Panel=20,32,44
+TextC=230,242,249
+DimC=137,163,180
+LineC=48,74,94
 
-GlassTop=28,40,35
-GlassBottom=16,25,21
-GlassAlpha=186
+GlassTop=34,52,68
+GlassBottom=16,26,38
+GlassAlpha=190
 
 ; --- Live layer bioluminescence (theme-tinted; read by WatershedLive.lua) ---
 ; Fireflies = forest source, plankton = deep, streaks = the crest current,
 ; pulse = the traveling seed. Alpha math stays LUMEN-driven in the Lua -
 ; only hues are themed here.
-LiveFlyCore=216,255,190
-LiveFlyHalo=150,220,160
-LiveMoteCore=190,232,255
-LiveMoteHalo=140,200,235
-LiveStreak=140,200,205
-LivePulseCore=255,244,200
-LivePulseHalo=255,220,150
+LiveFlyCore=205,255,235
+LiveFlyHalo=105,215,175
+LiveMoteCore=210,238,255
+LiveMoteHalo=135,195,242
+LiveStreak=150,205,238
+LivePulseCore=252,254,255
+LivePulseHalo=165,220,250
 
 ; NOTE: gradient defs must be meter-local options (GlassFace=) in each
 ; panel meter - a global variable definition is not accepted as a
