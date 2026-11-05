@@ -43,6 +43,8 @@ THEMES_JSON = os.path.join(RES, 'Themes', 'palettes.json')
 TINT = os.path.join(HERE, 'tint-icons.py')
 BACKUP_DIR = os.path.join(RES, 'Data', 'theme-backup')
 STATE = os.path.join(RES, 'Data', 'theme-state.json')
+STATE_INC = os.path.join(RES, 'Data', 'theme-state.inc')
+LOCK = os.path.join(RES, 'Data', 'theme-switch.lock')
 RAINMETER = r'C:\Program Files\Rainmeter\Rainmeter.exe'
 
 TARGETS = {
@@ -84,8 +86,10 @@ def load_palettes():
 
 
 def resolve_theme(themes, wanted):
+    # exact / case-insensitive match, then slug match ('neon-abyss' works -
+    # lets Rainmeter bangs pass theme names without nested quotes)
     for name in themes:
-        if name.lower() == wanted.lower():
+        if name.lower() == wanted.strip().lower() or slug(name) == slug(wanted):
             return name
     fail('unknown theme %r (have: %s)' % (wanted, ', '.join(themes)))
 
@@ -237,6 +241,32 @@ def save_state(state):
     os.makedirs(os.path.dirname(STATE), exist_ok=True)
     with open(STATE, 'w', encoding='utf-8') as f:
         json.dump(state, f, indent=2)
+    # Rainmeter-readable copy: the Theme mascot skin includes this so its
+    # label tracks the active theme across !RefreshApp.
+    name = state.get('active_theme') or 'Unknown'
+    with open(STATE_INC, 'w', encoding='ascii', newline='\r\n') as f:
+        f.write('[Variables]\nThemeName=%s\n' % name)
+
+
+def acquire_lock():
+    """Guard against click-spam double-running a switch (icons take seconds)."""
+    os.makedirs(os.path.dirname(LOCK), exist_ok=True)
+    if os.path.exists(LOCK):
+        try:
+            if time.time() - os.path.getmtime(LOCK) < 120:
+                fail('another theme operation is running - try again in a '
+                     'moment (or delete %s if stale).' % LOCK)
+        except OSError:
+            pass
+    with open(LOCK, 'w') as f:
+        f.write(str(time.time()))
+
+
+def release_lock():
+    try:
+        os.remove(LOCK)
+    except OSError:
+        pass
 
 
 def journal(state, action, theme, extra=None):
@@ -393,6 +423,19 @@ def cmd_restore(args):
                                        'state)'))
 
 
+def cmd_cycle(args):
+    themes = load_palettes()
+    state = load_state()
+    order = list(themes)
+    active = state.get('active_theme')
+    idx = order.index(active) if active in order else 0
+    nxt = order[(idx + 1) % len(order)]
+    print('cycle: %s -> %s' % (active or '(baseline)', nxt))
+    args.theme = nxt
+    args.force = getattr(args, 'force', False)
+    cmd_switch(args)
+
+
 def cmd_verify(_args):
     themes = load_palettes()
     state = load_state()
@@ -423,9 +466,19 @@ def cmd_verify(_args):
 
 
 def main():
+    # pythonw has no console: print would crash on a None stdout
+    if sys.stdout is None:
+        sys.stdout = open(os.devnull, 'w')
+    if sys.stderr is None:
+        sys.stderr = open(os.devnull, 'w')
     ap = argparse.ArgumentParser(description='Lumosea theme hot-switch')
     sub = ap.add_subparsers(dest='cmd', required=True)
     sub.add_parser('list').set_defaults(func=cmd_list)
+    p_cy = sub.add_parser('cycle', help='switch to the next theme in '
+                                            'palettes.json order')
+    p_cy.add_argument('--dry-run', action='store_true')
+    p_cy.add_argument('--no-refresh', action='store_true')
+    p_cy.set_defaults(func=cmd_cycle)
     p_sw = sub.add_parser('switch')
     p_sw.add_argument('theme')
     p_sw.add_argument('--dry-run', action='store_true')
@@ -441,7 +494,14 @@ def main():
     p_rs.set_defaults(func=cmd_restore)
     sub.add_parser('verify').set_defaults(func=cmd_verify)
     args = ap.parse_args()
-    args.func(args)
+    if args.cmd in ('switch', 'cycle', 'restore'):
+        acquire_lock()
+        try:
+            args.func(args)
+        finally:
+            release_lock()
+    else:
+        args.func(args)
 
 
 if __name__ == '__main__':

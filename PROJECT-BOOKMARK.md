@@ -17,9 +17,16 @@ Rainmeter config-path stability.
   Ember color family there is dead, referenced by nothing active).
   Hot-switchable themes are repo-resident now (the `lumosea-theme-factory`
   skill is NOT installed in the Bionic harness):
-  `python @Resources\Scripts\theme-switch.py list|switch "<Name>"|restore|verify`
+  `python @Resources\Scripts\theme-switch.py list|switch "<Name>"|cycle|restore|verify`
   with palettes in `@Resources\Themes\palettes.json` (adding a theme = add a
-  JSON entry). It pre-flights (every key must match exactly once), backs up
+  JSON entry + optionally a hover row in Watershed\Theme\Theme.ini; `cycle`
+  and slug names like `neon-abyss` always pick it up). Slug matching is
+  deliberate: skin bangs pass theme names WITHOUT nested quotes. The script
+  also writes `Data\theme-state.inc` (ThemeName variable) for the mascot
+  label and uses a 120s stale-safe lock (Data\theme-switch.lock) against
+  click-spam. Live-layer bioluminescence is themed too (LiveFly*/LiveMote*/
+  LiveStreak/LivePulse* in Watershed.inc, read by WatershedLive.lua with
+  literal fallbacks; alpha math stays LUMEN-driven). It pre-flights (every key must match exactly once), backs up
   raw bytes + SHA-256 manifest to `@Resources\Data\theme-backup\`, writes
   ONLY palette lines (all other bytes come from the live file — no bridge
   desync possible), auto-rolls-back on any post-write failure, runs
@@ -32,7 +39,9 @@ Rainmeter config-path stability.
   right-click delete), Memos (3 tabs, click-and-type), System (3 dial gauges),
   Core-Ember (NETWORK orb) / Core-Glem (Proton VPN orb), Live (ambient layer:
   fireflies/flow streaks/plankton/pulse), Wave (128-band audio strip), Load
-  (hidden LUMEN hub broadcasting to all skins each second).
+  (hidden LUMEN hub broadcasting to all skins each second), Theme (bionic-worker
+  mascot: left-click cycles themes, hover opens a pick menu; runs
+  theme-switch.py via RunCommand; label + tint follow the active theme).
 - **Comms** (`Comms\Comms.ini`, active sibling): mail/drive/folder rows + YouTube/
   GitHub buttons; styles come from `@Resources\common.inc`, JSON via
   `@Resources\Scripts\Json.lua` (both restored 2026-10-27 after the repo restructure
@@ -50,9 +59,14 @@ Rainmeter config-path stability.
   `@Resources/Data/*` runtime state; `.gitattributes` is `* -text` to protect encodings.
 
 ## PENDING USER TESTS
+- Theme mascot (Watershed\Theme, top-left of monitor 1): real-human click
+  test — left-click cycles to the next theme; hover opens the pick menu
+  (4 themes + Restore Last). Synthetic clicks can't test this (fact 20).
 - Eyeball each theme live (Neon Abyss / Glacial Drift / Obsidian Ember via
   `theme-switch.py switch`); check contrast on the ring, glass gradients, orb
   cores and Comms labels — palettes were designed, not yet human-reviewed.
+  Bioluminescence (fireflies/plankton/streaks/pulse) now tints per theme;
+  hues are faint at idle LUMEN - check under load too.
 - Inline typing on Agenda/Memos needs a real human click test (focus can't be automated).
 - LUMEN=LOAD idle-vs-load feel; drag by holding CTRL over the video stage; click video = play/pause.
 - If gauge needles lag/jump: check the log for TransformationMatrix errors first.
