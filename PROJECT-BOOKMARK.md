@@ -19,11 +19,11 @@ Rainmeter config-path stability.
   skill is NOT installed in the Bionic harness):
   `python @Resources\Scripts\theme-switch.py list|switch "<Name>"|cycle|restore|verify`
   with palettes in `@Resources\Themes\palettes.json` (adding a theme = add a
-  JSON entry + optionally a hover row in Watershed\Theme\Theme.ini; `cycle`
-  and slug names like `neon-abyss` always pick it up). Slug matching is
-  deliberate: skin bangs pass theme names WITHOUT nested quotes. The script
-  also writes `Data\theme-state.inc` (ThemeName variable) for the mascot
-  label and uses a 120s stale-safe lock (Data\theme-switch.lock) against
+  JSON entry - `cycle` (used by the Primary worker click) and slug names like
+  `neon-abyss` pick it up automatically). Slug matching is deliberate: skin
+  bangs pass theme names WITHOUT nested quotes. The script writes
+  `Data\theme-state.inc` (ThemeName variable; spare for any future display)
+  and uses a 120s stale-safe lock (Data\theme-switch.lock) against
   click-spam. Live-layer bioluminescence is themed too (LiveFly*/LiveMote*/
   LiveStreak/LivePulse* in Watershed.inc, read by WatershedLive.lua with
   literal fallbacks; alpha math stays LUMEN-driven). It pre-flights (every key must match exactly once), backs up
@@ -33,15 +33,16 @@ Rainmeter config-path stability.
   `tint-icons.py` and `!RefreshApp` on every switch/restore, and `restore`
   verifies restored hashes (PASS/FAIL). Run `tint-icons.py` after ANY palette
   change — the script now enforces this itself.
-- **Suite** (`Watershed\<Name>\<Name>.ini`, one skin per folder): Primary (Bionic
-  launcher + load ring + stats), Secondary (Brave ring card), Art (Spotify big art +
+- **Suite** (`Watershed\<Name>\<Name>.ini`, one skin per folder): Primary (OG bionic
+  worker mascot IS the theme switcher - left-click cycles; the BIONIC label above
+  him still launches Bionic; load ring + stats), Secondary (Brave ring card), Art (Spotify big art +
   transport + Canvas video stage), Agenda (Sapline strand, click-and-type, dates,
   right-click delete), Memos (3 tabs, click-and-type), System (3 dial gauges),
   Core-Ember (NETWORK orb) / Core-Glem (Proton VPN orb), Live (ambient layer:
   fireflies/flow streaks/plankton/pulse), Wave (128-band audio strip), Load
-  (hidden LUMEN hub broadcasting to all skins each second), Theme (bionic-worker
-  mascot: left-click cycles themes, hover opens a pick menu; runs
-  theme-switch.py via RunCommand; label + tint follow the active theme).
+  (hidden LUMEN hub broadcasting to all skins each second). A standalone Theme
+  mascot skin existed briefly (2026-11-05) and was REMOVED same day - the
+  worker inside Primary is the one and only switcher (user's call).
 - **Comms** (`Comms\Comms.ini`, active sibling): mail/drive/folder rows + YouTube/
   GitHub buttons; styles come from `@Resources\common.inc`, JSON via
   `@Resources\Scripts\Json.lua` (both restored 2026-10-27 after the repo restructure
@@ -59,9 +60,9 @@ Rainmeter config-path stability.
   `@Resources/Data/*` runtime state; `.gitattributes` is `* -text` to protect encodings.
 
 ## PENDING USER TESTS
-- Theme mascot (Watershed\Theme, top-left of monitor 1): real-human click
-  test — left-click cycles to the next theme; hover opens the pick menu
-  (4 themes + Restore Last). Synthetic clicks can't test this (fact 20).
+- OG worker in Primary: real-human click test — left-click cycles to the
+  next theme (backup/tint/refresh takes ~3-5s; a 120s busy-lock guards
+  double-clicks). Synthetic clicks can't test this (fact 20).
 - Eyeball each theme live (Neon Abyss / Glacial Drift / Obsidian Ember via
   `theme-switch.py switch`); check contrast on the ring, glass gradients, orb
   cores and Comms labels — palettes were designed, not yet human-reviewed.
@@ -162,6 +163,12 @@ Rainmeter config-path stability.
 35. Theme switcher proof loop: hash files before any change; after restore,
     hash again and require equality. PNG re-tint from `*-brand.png` originals
     is pixel-deterministic but not byte-deterministic (PIL recompression).
+36. Rainmeter.ini is UTF-16 LE BOM — read with 'utf-16' or you match nothing.
+37. Brand-new skin configs are invisible to !ActivateConfig until a rescan:
+    send !RefreshApp first, then activate. !Move does NOT persist — persist a
+    live reposition by deactivate+reactivate (Rainmeter writes WindowX/Y to
+    Rainmeter.ini on deactivate). Skin-file WindowX/WindowY are honored only
+    on first-ever activation.
 
 ## SKILLS
 - `lumosea-theme-factory` (global): palette contract, theme-template.inc,
