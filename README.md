@@ -25,6 +25,7 @@ A single 3840×1080 scene spans both screens — dusk forest (source) → wave c
 |---|---|
 | **Primary** | Bionic launcher + load ring (LUMEN=LOAD), CPU/RAM/NET stats, uptime, disk, mascot |
 | **Secondary** | Brave — twin ring card, click the shield to launch |
+| **Clock** | Time, date and live weather (Open-Meteo, no API key) — the seconds readout glows with LUMEN = LOAD |
 | **Art** | Spotify: big album art, transport controls, progress — and when the track has one, the **Canvas video plays right in the widget** (see pipeline below) |
 | **Agenda** | Sapline: one horizontal strand — done events dim to the left, next event brightest, NOW marker slides forward. Click-and-type inline; supports dates (`10/27`, `+3`, `tomorrow`, times) |
 | **Memos** | Three-tab sticky notes, click-and-type inline, scrollable |

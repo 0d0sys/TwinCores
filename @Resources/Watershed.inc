@@ -76,6 +76,15 @@ EmberCY=(#Monitor1Y#+146)
 OrbCX=92
 OrbCY=92
 OrbR=64
+; --- Clock: time / date / weather (M1 top, right of Primary) ---
+ClockX=(#Monitor1X#+1240)
+ClockY=(#Monitor1Y#+36)
+ClockW=340
+ClockH=190
+; Open-Meteo has no key; set your own coordinates + label here
+WeatherLat=40.7128
+WeatherLon=-74.0060
+WeatherLabel=NEW YORK
 
 ; --- Skeleton: monitor 2 = the depth (secondary / art / memos) ---
 SecX=(#Monitor2X#+1152)

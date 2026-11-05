@@ -40,7 +40,10 @@ Rainmeter config-path stability.
   him still launches Bionic; load ring + stats), Secondary (Brave ring card), Art (Spotify big art +
   transport + Canvas video stage), Agenda (Sapline strand, click-and-type, dates,
   right-click delete), Memos (3 tabs, click-and-type), System (3 dial gauges),
-  Core-Ember (NETWORK orb) / Core-Glem (Proton VPN orb), Live (ambient layer:
+  Core-Ember (NETWORK orb) / Core-Glem (Proton VPN orb), Clock (time + date +
+  weather via WebParser/Open-Meteo, 15 min cadence, no API key; coords + label
+  in Watershed.inc WeatherLat/WeatherLon/WeatherLabel, right-click menu opens
+  the file; WMO code mapping in WatershedClock.lua), Live (ambient layer:
   fireflies/flow streaks/plankton/pulse), Wave (128-band audio strip), Load
   (hidden LUMEN hub broadcasting to all skins each second). A standalone Theme
   mascot skin existed briefly (2026-11-05) and was REMOVED same day - the
@@ -62,6 +65,9 @@ Rainmeter config-path stability.
   `@Resources/Data/*` runtime state; `.gitattributes` is `* -text` to protect encodings.
 
 ## PENDING USER TESTS
+- Clock skin: first load + real-human check (panel renders, weather fills
+  within ~15s, seconds brightness tracks load). Default location = New York -
+  user should set WeatherLat/WeatherLon/WeatherLabel in Watershed.inc.
 - OG worker in Primary: real-human click test — left-click cycles to the
   next theme (backup/tint/refresh takes ~3-5s; a 120s busy-lock guards
   double-clicks). Synthetic clicks can't test this (fact 20).
@@ -73,6 +79,28 @@ Rainmeter config-path stability.
 - Inline typing on Agenda/Memos needs a real human click test (focus can't be automated).
 - LUMEN=LOAD idle-vs-load feel; drag by holding CTRL over the video stage; click video = play/pause.
 - If gauge needles lag/jump: check the log for TransformationMatrix errors first.
+
+## ROUND 8 — PLATE HUNT (2026-11-05, two feedback rounds applied)
+Three candidate spanning plates (3840×1080 triptychs, same source→crest→depth
+contract, scrims + join-shade as baseline) delivered to `Design\plates\`.
+Feedback r1: Ember must be void→eruption→magma (deep blacks + glowing
+reds/oranges); Tidewater + Glacial must go digital/tech/cyberpunk.
+Feedback r2: Tidewater + Glacial still too natural → COMBINED into one theme,
+ZERO nature — result is NEON DRIFT, a 100% procedural render (no photos):
+- `lumosea-r8-neon-drift.jpg` — data-forest of neon towers → wireframe
+  waveform crest peaking exactly on the seam (x=1920) → abyss-core orb.
+  Generator: `Design\tools\round8-neon-drift.py` (PIL+numpy, deterministic
+  seed, supersampled 2x; palettes are three constants at top — re-colorable;
+  wave is pure function of x/row → animatable as a live Rainmeter layer later).
+- `lumosea-r8-ember-tide.jpg` v3 — Milky Way void (crushed near-black) →
+  Kilauea night eruption plume on the seam → Erta Ale lava lake. Global
+  black-point crush + red channel gains + red-orange bloom.
+- `lumosea-r8-moonrise-tidewell.jpg` — silver moonlit, untouched so far.
+Superseded tidewater-neon / glacial-drift plates deleted; their photo sources
+still in `Design\assets\`. Photo compositor: `Design\tools\round8-build.py`
+(all Commons sources archived in `Design\assets\`).
+Review board: `Design\TwinCores-Round8-PlateHunt.html` (credits/licenses).
+Awaiting user verdict; plates not auto-applied.
 
 ## HARD-WON TECHNICAL FACTS (do not rediscover)
 1. Typing: this build bundles the MODERN InputText plugin — activation =

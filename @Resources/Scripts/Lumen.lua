@@ -11,6 +11,7 @@ local targets = {
   'TwinCores\\Watershed\\Primary', 'TwinCores\\Watershed\\Secondary',
   'TwinCores\\Watershed\\Art', 'TwinCores\\Watershed\\Agenda',
   'TwinCores\\Watershed\\Memos', 'TwinCores\\Watershed\\System',
+  'TwinCores\\Watershed\\Clock',
   'TwinCores\\Watershed\\Core-Ember', 'TwinCores\\Watershed\\Core-Glem',
   'TwinCores\\Watershed\\Live'
 }
