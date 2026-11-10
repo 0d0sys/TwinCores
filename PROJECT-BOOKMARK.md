@@ -39,7 +39,11 @@ Rainmeter config-path stability.
   worker mascot IS the theme switcher - left-click cycles; the BIONIC label above
   him still launches Bionic; load ring + stats), Secondary (Brave ring card), Art (Spotify big art +
   transport + Canvas video stage), Agenda (Sapline strand, click-and-type, dates,
-  right-click delete), Memos (3 tabs, click-and-type), System (3 dial gauges),
+  right-click delete), Weather (standalone Open-Meteo card: current + today
+  H/L + 3-day forecast row, right-click menu opens Watershed.inc; WMO mapping
+  in WatershedWeather.lua; REPLACED Memos on 2026-11-10 - Memos skin folder +
+  WatershedMemos.lua deleted, memo text data left in @Resources\Data\),
+  System (3 dial gauges),
   Core-Ember (NETWORK orb) / Core-Glem (Proton VPN orb), Clock (time + date +
   weather via WebParser/Open-Meteo, 15 min cadence, no API key; coords + label
   in Watershed.inc WeatherLat/WeatherLon/WeatherLabel, right-click menu opens
@@ -76,7 +80,10 @@ Rainmeter config-path stability.
   cores and Comms labels — palettes were designed, not yet human-reviewed.
   Bioluminescence (fireflies/plankton/streaks/pulse) now tints per theme;
   hues are faint at idle LUMEN - check under load too.
-- Inline typing on Agenda/Memos needs a real human click test (focus can't be automated).
+- Inline typing on Agenda needs a real human click test (focus can't be automated).
+- Weather skin: first load + real-human check (panel renders, current + 3-day
+  row fill within ~15s; alt-design mockups in Design\TwinCores-WeatherWidget-Mockups.png
+  - suite currently built in option-C glass-card language, restyle if the user picks another).
 - LUMEN=LOAD idle-vs-load feel; drag by holding CTRL over the video stage; click video = play/pause.
 - If gauge needles lag/jump: check the log for TransformationMatrix errors first.
 

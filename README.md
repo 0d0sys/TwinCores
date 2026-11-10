@@ -15,7 +15,7 @@ A single 3840×1080 scene spans both screens — dusk forest (source) → wave c
 |---|---|---|
 | Forest (source) | M1 left | Primary program: **Bionic** — the AI workspace at the source of the light |
 | Crest (transition) | M1 → M2 | The wave — audio waveform runs the full 3840px width, low frequencies on the forest half, high on the deep half |
-| Deep (depth) | M2 | Secondary: **Brave**, Art (Spotify), Memos, Comms |
+| Deep (depth) | M2 | Secondary: **Brave**, Art (Spotify), Weather, Comms |
 
 **Palette:** Pine Mist · Night (teal accents on near-black green glass). Hot-switchable alternates ship in the theme set.
 
@@ -28,7 +28,7 @@ A single 3840×1080 scene spans both screens — dusk forest (source) → wave c
 | **Clock** | Time, date and live weather (Open-Meteo, no API key) — the seconds readout glows with LUMEN = LOAD |
 | **Art** | Spotify: big album art, transport controls, progress — and when the track has one, the **Canvas video plays right in the widget** (see pipeline below) |
 | **Agenda** | Sapline: one horizontal strand — done events dim to the left, next event brightest, NOW marker slides forward. Click-and-type inline; supports dates (`10/27`, `+3`, `tomorrow`, times) |
-| **Memos** | Three-tab sticky notes, click-and-type inline, scrollable |
+| **Weather** | Standalone Open-Meteo card: current temp + condition, today's high/low, 3-day forecast row — right-click to change location |
 | **System** | Three realtime dial gauges: CPU / RAM / DISK |
 | **Core-Ember / Core-Glem** | Edge orbs: live NETWORK state + speeds / Proton VPN tunnel state |
 | **Live** | Ambient layer: fireflies in the forest, flow streaks at the crest, plankton in the deep, one traveling pulse — all driven by system load |
