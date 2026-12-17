@@ -85,10 +85,12 @@ function Update()
     lastTime = t
     setText('TimeMain', 'Text', t)
     -- hug the seconds readout to the time's right edge
+    -- (Round 15: time is card-centered, so the hug anchors on the axis)
     local m = SKIN:GetMeter('TimeMain')
     local w = (m and m:GetW()) or 0
-    if w < 40 then w = 120 end
-    setText('TimeSec', 'X', tostring(24 + w + 10))
+    if w < 60 then w = 180 end
+    local cw = tonumber(SKIN:GetVariable('ClockW')) or 510
+    setText('TimeSec', 'X', tostring(cw / 2 + w / 2 + 15))
   end
   setText('TimeSec', 'Text', os.date('%S') .. ' ' .. os.date('%p'))
 

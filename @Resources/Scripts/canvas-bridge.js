@@ -14,6 +14,13 @@
   const BRIDGE = 'http://127.0.0.1:8795/canvas';
   const TAG = '[TwinCoresCanvas]';
 
+  // Round 16: canvaz-cache is per-RELEASE - a song's other track
+  // entries can carry the canvas while the playing one does not.
+  // When protobuf comes back empty, push() asks the local bridge
+  // (/resolve) to look the track up on the GraphQL Pathfinder API
+  // (in-client fetches to spotify.com are CSP-blocked; the python
+  // bridge is not). The Pathfinder dance lives in canvas-bridge.py.
+
   const waitSpicetify = async () => {
     for (let i = 0; i < 150; i++) {
       if (window.Spicetify && Spicetify.Player && Spicetify.CosmosAsync) return;
@@ -187,10 +194,23 @@
     return r.accessToken;
   }
 
+  // user access token: Platform.Session is the documented, stable-ish
+  // shape on current clients; legacy getToken() stays as fallback.
+  async function userToken() {
+    try {
+      const s = Spicetify.Platform && Spicetify.Platform.Session;
+      if (s && typeof s.accessToken === 'string' && s.accessToken.length > 20) {
+        return s.accessToken;
+      }
+    } catch (e) {}
+    return getToken();
+  }
+
   async function fetchCanvasUrls(uri) {
+    // --- canvaz-cache protobuf (per-release; may be legitimately empty) ---
     let token = '';
     try {
-      token = await getToken();
+      token = await userToken();
     } catch (e) {
       logLine({ src: 'ext', ev: 'token-fail', err: String(e) });
       return [];
@@ -252,8 +272,23 @@
       if (!url) {
         source = 'protobuf';
         const list = await fetchCanvasUrls(uri);
-        if (list.length) url = list[0].url;
-        else source = 'protobuf-empty';
+        if (list.length) {
+          url = list[0].url;
+        } else {
+          // bridge-side Pathfinder resolve (no CSP in python-land)
+          try {
+            const r = await fetch(BRIDGE.replace('/canvas', '/resolve'), {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ track: uri, token: await userToken() }),
+            });
+            const j = await r.json();
+            if (j && j.url) { url = j.url; source = 'bridge-pathfinder'; }
+          } catch (e) {
+            logLine({ src: 'ext', ev: 'bridge-resolve-fail', err: String(e).slice(0, 120) });
+          }
+          if (!url) source = 'no-canvas';
+        }
       }
       logLine({ src: 'ext', source: source, url: url.slice(0, 120), track: uri });
       await fetch(BRIDGE, {

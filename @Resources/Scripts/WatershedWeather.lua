@@ -109,18 +109,19 @@ function Update()
 
     setText('TempMain', 'Text', string.format('%.0f', tonumber(temp) or 0))
     -- hug the F unit to the temp's right edge
+    -- (Round 15: temp is card-centered, so the hug anchors on the axis)
     local m = SKIN:GetMeter('TempMain')
     local w = (m and m:GetW()) or 0
     if w < 10 then w = 40 end
-    setText('UnitF', 'X', tostring(24 + w + 6))
+    local cw = tonumber(SKIN:GetVariable('WeatherW')) or 320
+    setText('UnitF', 'X', tostring(cw / 2 + w / 2 + 6))
 
-    setText('Cond', 'Text', label)
+    -- Round 15: centered layout - today's high/low rides the
+    -- condition line (forecast arrays, index 1 = today)
+    local f = function(v) return string.format('%.0f', tonumber(v) or 0) end
+    setText('Cond', 'Text', label .. ' - H ' .. f(maxs[1]) .. ' / L ' .. f(mins[1]))
     local g = GROUP[info[2]] or GROUP.cloud
     setText('Cond', 'FontColor', g[1] .. ',' .. g[2])
-
-    -- today's high/low comes from the forecast arrays (index 1)
-    local f = function(v) return string.format('%.0f', tonumber(v) or 0) end
-    setText('HiLo', 'Text', 'H ' .. f(maxs[1]) .. ' / L ' .. f(mins[1]))
 
     -- --- 3-day forecast row ---
     for i = 1, 3 do
@@ -130,8 +131,8 @@ function Update()
       setText('Day' .. i, 'Text', dayName(times[i] or ''))
       -- dot color via variable name -> follows theme hot-switches
       setText('DayDot' .. i, 'Shape',
-        string.format('Ellipse %d,156,9,9 | Fill Color %s,255 | StrokeWidth 0',
-          24 + (i - 1) * 98, dg[1]))
+        string.format('Ellipse %d,158,9,9 | Fill Color %s,255 | StrokeWidth 0',
+          53 + (i - 1) * 98, dg[1]))
       setText('DayRange' .. i, 'Text', f(maxs[i]) .. '/' .. f(mins[i]))
     end
   elseif not wasDown then
