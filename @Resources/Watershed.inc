@@ -7,30 +7,30 @@
 
 [Variables]
 ; --- Palette: PINE MIST - NIGHT (locked winner) ---
-Accent=0,229,255
-Accent2=255,61,198
-Accent3=167,139,250
-Base=5,7,16
-Panel=14,18,38
-TextC=214,236,255
-DimC=118,144,186
-LineC=40,52,92
+Accent=255,138,101
+Accent2=205,74,58
+Accent3=212,175,108
+Base=13,11,10
+Panel=32,26,23
+TextC=238,228,220
+DimC=164,148,138
+LineC=76,60,52
 
-GlassTop=24,32,64
-GlassBottom=10,14,34
-GlassAlpha=182
+GlassTop=48,38,33
+GlassBottom=24,19,16
+GlassAlpha=184
 
 ; --- Live layer bioluminescence (theme-tinted; read by WatershedLive.lua) ---
 ; Fireflies = forest source, plankton = deep, streaks = the crest current,
 ; pulse = the traveling seed. Alpha math stays LUMEN-driven in the Lua -
 ; only hues are themed here.
-LiveFlyCore=170,250,255
-LiveFlyHalo=0,180,230
-LiveMoteCore=255,180,235
-LiveMoteHalo=215,70,190
-LiveStreak=165,140,255
-LivePulseCore=235,250,255
-LivePulseHalo=110,225,255
+LiveFlyCore=255,208,155
+LiveFlyHalo=232,125,68
+LiveMoteCore=242,165,152
+LiveMoteHalo=178,78,78
+LiveStreak=192,132,110
+LivePulseCore=255,241,205
+LivePulseHalo=255,186,105
 
 ; NOTE: gradient defs must be meter-local options (GlassFace=) in each
 ; panel meter - a global variable definition is not accepted as a
@@ -42,7 +42,7 @@ DataFont=Chakra Petch
 
 ; --- Programs (locked: PRIMARY Bionic, SECONDARY Brave) ---
 PrimaryLabel=BIONIC
-PrimaryPath=C:\Users\YOU\.local\Bionic\Bionic.exe
+PrimaryPath=C:\Users\YOU\AppData\Local\Programs\Bionic\Bionic.exe
 SecondaryLabel=BRAVE
 SecondaryPath=C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe
 ; Round 14: Store version uninstalled; official desktop client now at
@@ -76,22 +76,25 @@ EmberCY=(#Monitor1Y#+146)
 OrbCX=92
 OrbCY=92
 OrbR=64
-; --- Clock: time / date / weather (M1 top, right of Primary) ---
+; --- Clock: time / date / weather (Round 15: scaled +50% for a
+; center-screen posting; the user drags it home, position persists) ---
 ClockX=(#Monitor1X#+1240)
 ClockY=(#Monitor1Y#+36)
-ClockW=340
-ClockH=190
+ClockW=510
+ClockH=285
 ; Open-Meteo has no key; set your own coordinates + label here
-WeatherLat=40.7128
-WeatherLon=-74.0060
-WeatherLabel=NEW YORK
+WeatherLat=LATITUDE
+WeatherLon=LONGITUDE
+WeatherLabel=Your City
 
 ; --- Skeleton: monitor 2 = the depth (secondary / art / memos) ---
 SecX=(#Monitor2X#+1152)
 SecY=(#Monitor2Y#+259)
-; Round 13: grid dropped - Brave panel back to a sleek ring card
-SecW=420
-SecH=324
+; Round 15: Brave rebuilt as the twin of the Bionic card (same
+; geometry, same stats, same LUMEN pulse - TwinCores). SecY stays;
+; Weather moved down to y810 so the taller card has clear air.
+SecW=499
+SecH=464
 ArtX=(#Monitor2X#+1632)
 ArtY=(#Monitor2Y#+65)
 ; Round 13: enlarged to host the canvas/video stage (Spicetify bridge)
@@ -100,7 +103,7 @@ ArtW=340
 ArtH=666
 ; --- Weather: standalone Open-Meteo card (replaces Memos, 2026-11-10) ---
 WeatherX=(#Monitor2X#+1037)
-WeatherY=(#Monitor2Y#+590)
+WeatherY=(#Monitor2Y#+810)
 WeatherW=320
 WeatherH=212
 GlemCX=(#Monitor2X#+1430)
@@ -109,25 +112,26 @@ GlemCY=(#Monitor2Y#+124)
 ; --- Wave: full-width realtime audio waveform (user-drawn line) ---
 WaveX=(#Monitor1X#)
 WaveY=(#Monitor1Y#+800)
-WaveW=3840
+WaveW=3440
 WaveH=180
 
-; --- Live layer bands (spanned 3840x1080 canvas) ---
+; --- Live layer bands (Round 16: single 3440x1440 canvas) ---
+; forest = left ~0-1150, crest = center ~1150-2300, deep = right ~2300-3440
 FireflyX1=80
-FireflyX2=1900
+FireflyX2=1150
 FireflyY1=140
-FireflyY2=880
-StreakX1=2050
-StreakX2=2950
-StreakY1=620
-StreakY2=990
-PlanktonX1=3050
-PlanktonX2=3820
+FireflyY2=1250
+StreakX1=1250
+StreakX2=2250
+StreakY1=950
+StreakY2=1400
+PlanktonX1=2300
+PlanktonX2=3360
 PlanktonY1=80
-PlanktonY2=1010
+PlanktonY2=1360
 PulseX1=260
-PulseX2=3620
-PulseY=560
+PulseX2=3180
+PulseY=720
 
 ; --- LUMEN = LOAD (defaults; the Load hub overrides these live) ---
 Lumen=0.15

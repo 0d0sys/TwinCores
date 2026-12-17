@@ -10,9 +10,8 @@ Branding says Lumosea; internal folders keep the legacy `Watershed/` name for
 Rainmeter config-path stability.
 
 ## CURRENT STATE
-- **Theme**: currently **Glacial Drift** (user click-tested the full wheel via the
-  switcher on 2026-11-05 and landed here; Pine Mist · Night remains the locked
-  baseline in palettes.json) — palette lives in `@Resources\Watershed.inc`
+- **Theme**: currently **Pine Mist · Night** (Watershed.inc carries its palette as
+  of 2026-12-02; user cycles themes via the Primary worker / theme-switch.py) — palette lives in `@Resources\Watershed.inc`
   (Accent/Accent2/Accent3/Base/Panel/Glass*/TextC/DimC/LineC). Comms has a
   SECOND live palette inside `variables.inc` (Text/Panel/PanelAlpha/Base/
   SteelSoft/AzureEnergy → consumed by `common.inc`; the VoidCore/Champagne/
@@ -56,7 +55,12 @@ Rainmeter config-path stability.
   GitHub buttons; styles come from `@Resources\common.inc`, JSON via
   `@Resources\Scripts\Json.lua` (both restored 2026-10-27 after the repo restructure
   had archived them out from under the include).
-- **CyberKoi: never touch it** (user-locked).
+- **CyberKoi: user-locked** except for the 2026-12-02 helmet pass (user-approved):
+  frames now live in `Frames\plain\` (bare) and `Frames\astronaut\` (space
+  helmet), switched live by the `Helmet` variable and `ToggleHelmet()` in
+  `brain.lua` (middle-click the koi); the choice persists in
+  `CyberKoi\@Resources\HelmetVars.inc`. Don't touch CyberKoi beyond that
+  without asking.
 - Widget positions are user-dragged and persist in Rainmeter.ini — never re-force
   skeleton coordinates.
 - **Spotify Canvas pipeline is LIVE**: Spicetify extension (`canvas-bridge.js`) →
@@ -65,13 +69,170 @@ Rainmeter config-path stability.
   the Art widget; `CanvasWatch.lua` toggles video/cover fallback. Telemetry:
   `@Resources\Data\canvas-log.txt` + `canvaswatch-debug.txt`.
 - **Repo**: github.com/0d0sys/TwinCores (private, branch `main`, `gh` CLI authed as
-  0d0sys). Commit changes; push only when the user asks. `.gitignore` excludes
-  `@Resources/Data/*` runtime state; `.gitattributes` is `* -text` to protect encodings.
+  0d0sys).
+- **DESKTOP CHANGED (2026-12-17)**: the rig is now ONE 3440x1440 ultrawide (no
+  monitor 2). Wave + Live were rescaled to 3440 (Live window 3440x1440, bands
+  rebalanced: forest left / crest center / deep right; crest color handoff at
+  x=1720). `variables.inc` still says Monitor2X=1920 and all Monitor2-skeleton
+  coords are stale - harmless (skins are user-dragged) but the full single-
+  screen zone relayout is OPEN for Round 16.
+- **Repo** (unchanged rule): commit changes; push only when the user asks.
+  `.gitignore` excludes `@Resources/Data/*` runtime state; `.gitattributes` is
+  `* -text` to protect encodings.
+
+## SESSION HANDOFF — 2026-12-17 (Round 16 quick wins + SAC/WNP block)
+Pick up here. OPEN items are the next work; the 2026-12-02 handoff below is
+older but still holds its OPEN test list.
+
+DONE — BIONIC WIDGET FIXED
+- PrimaryPath was dead (`C:\Users\YOU\.local\Bionic\Bionic.exe` gone);
+  now `C:\Users\YOU\AppData\Local\Programs\Bionic\Bionic.exe` (verified:
+  that is the running Bionic process path). Card clicks launch again.
+
+DONE — TWIN CARD STATS ROWS (Round 16)
+- Primary + Secondary bottom rows rebuilt as a clean 3-column grid
+  (CPU - I7-12700F / RAM - 40GB / NET IN/OUT at x24/x188/x352; the old row
+  overlapped RAM+NET and ran past the 499px card edge).
+- Disk label fixed: "Memory" -> "STORAGE". CalcRAM now Round(...,1) so it reads
+  "41.4%" not a float. Verified live via lift-and-capture screenshots.
+- System card brought into suite language: radius 10 -> 48 + the dashed
+  inner border every other card has.
+
+DONE — ART LOG SPAM KILLED
+- [Art] no longer binds MeasureCover; CanvasWatch.lua now drives ImageName:
+  real cover path only if it matches ^drive-letter-path AND the file opens;
+  otherwise `#@#Icons\art-idle.png` (new theme-neutral glass vinyl
+  placeholder, generated at 4x). WNP-dead "0" never reaches the meter, so the
+  per-second "0.png not found" spam is gone.
+
+DONE — ULTRAWIDE RESCALE (see DESKTOP CHANGED above)
+- Wave regenerated: 128 bands across 3440 (step 26.79, taper 0.700->1.600
+  kept, Accent->Accent2 at screen center). Live bands remapped. Both
+  verified by window rects (Wave 3440 wide, Live 3440x1440).
+
+BLOCKED — WEBNOWPLAY DEAD AGAIN: SMART APP CONTROL
+- The Dec 2 import-table patch still verifies (0 unresolved imports) but the
+  DLL now fails with error 4551 = "An Application Control policy has blocked
+  this file". Smart App Control is ON (enforcement, policy
+  VerifiedAndReputableDesktop, SAC GUID {0283ac0f-fff1-49ae-ada1-8a933130cad6}).
+- Why it changed: the ORIGINAL unsigned DLL passes SAC via cloud reputation
+  (thousands of users run that exact hash); our MODIFIED file is a novel
+  unsigned hash = blocked. It loaded Dec 2 because SAC was presumably still in
+  evaluation mode then.
+- Consequence: title/artist/transport/progress/cover in Art are dead (canvas
+  video stage still works - bridge is independent and Spotify was connected).
+- OPTIONS (user decision pending): (a) turn SAC OFF (Windows Security > App &
+  Browser control; re-enablable per recent builds) -> patched DLL loads
+  again; (b) leave SAC on, wait for a signed upstream release (issue #40 still
+  open, v3.0.0-alpha.5 still latest as of 2026-12-17); (c) self-signing does
+  NOT work - SAC wants a Microsoft Trusted Root Program CA.
+
+OPEN — ROUND 16 NEXT
+- Design board for shape/glow/hover options (Track A) + theme/scene-set
+  expansion (Track C) per the agreed roadmap.
+- Full 3440x1440 zone relayout (WaveY currently 800 = mid-screen on the tall
+  panel; Live band placement needs an eyeball pass).
+- Stray active skin: TwinCores_backup_rev5\Optional\Focus at (3140,32) - ask
+  user whether to deactivate.
+
+## SESSION HANDOFF — 2026-12-02 MIDDAY (weather / restyle / canvas / WNP outage)
+Older context; DONE items there are real, its PENDING USER TESTS still apply.
+
+DONE — WEATHER (both widgets)
+- Open-Meteo no longer accepts `daily=time,...` (HTTP 400) — removed from
+  Weather.ini; the date array is returned automatically now.
+- THE SINGLE-DIGIT BUG: WebParser RegExp used `(?siU)` — the U flag makes EVERY
+  quantifier ungreedy, so number captures stopped at the first digit
+  ("44.1" → "4"). Fixed in Clock.ini + Weather.ini: `(?si)` with lazy `.*?`
+  separators, greedy numbers. Verified live vs API: 44.1F / H 47.7 / L 27.3.
+- Location already user-set: Your City (WeatherLat LATITUDE / Lon
+  LONGITUDE / label in Watershed.inc).
+
+DONE — WIDGET RESTYLE (Round 15)
+- Secondary (Brave) rebuilt as the TWIN of the Bionic card: same 499x464
+  geometry and structure (header, sub, mascot slot, LUMEN load ring, uptime +
+  disk column, bottom CPU/RAM/NET row), Accent2-themed; lion / ring / panel
+  all launch Brave. Theme switching stays on Bionic's worker only.
+- Metadata names filled in: Bionic / Brave / Clock / Weather. Brave sub line
+  written ("Privacy-first browser..."); "Extrodinaire" typo fixed in Bionic's.
+- Brave card grew, so the Weather card moved DOWN on monitor 2
+  (WeatherY 590 → 810) for air. Veto = one line in Watershed.inc.
+- Clock scaled +50%: 340x190 → 510x285 (ClockW/ClockH), all elements x1.5;
+  WatershedClock.lua seconds-hug anchors on the card CENTER now.
+- ALL text on Clock + Weather is card-centered (StringAlign=Center, X=W/2).
+  Weather's top-right HiLo meter was REMOVED — today's H/L rides the
+  condition line ("CLEAR - H 48 / L 27", set by WatershedWeather.lua).
+  Edge-hugging readouts (UnitF, TimeSec) still track via their Luas,
+  anchored on W/2.
+- Corner radii pushed way out ("orbs in space"): 56 Primary/Secondary,
+  72 Clock, 48 Weather.
+
+DONE — CANVAS PIPELINE
+- Spotify had auto-updated 1.3.6.1921 → 1.3.11.2657, silently wiping the
+  spicetify injection (canvas POSTs dead since Nov 5). Fixed with
+  `spicetify backup apply` (fresh backup of the new client).
+- ZOMBIE BRIDGES: TEN pythonw canvas-bridge.py instances were ALL bound to
+  127.0.0.1:8795 (Windows + allow_reuse_address lets every instance bind the
+  same port silently) — ancient ones answered with months-old code. All
+  killed; canvas-bridge.py now ping-probes before binding (already_running());
+  ONE clean instance runs (launched via canvas-bridge-launch.py).
+- canvas-bridge.js upgraded: userToken() (Platform.Session.accessToken with
+  legacy fallback); on protobuf-empty it POSTs {track, token} to the bridge
+  /resolve endpoint, which does the clienttoken.spotify.com exchange +
+  pathfinder/v2 GraphQL lookup (op "canvas", hash 575138ab..., var
+  "trackUri"). In-client fetches to spotify.com are CSP-blocked → python relay.
+- LIMIT: pathfinder answered HTTP 403 Forbidden with the desktop client's
+  token (RBAC wall, seen in other RE projects). Cross-version resolve does
+  NOT work yet; canvaz-cache protobuf remains the working source.
+- Canvases are per-RELEASE: "Could You Be Loved" 5O4erNlJ74PIF6kGol1ZrC HAS
+  a canvas; 2KN7wRJgE0hpUtDbWnLck4 (the version the user's queue plays) does
+  NOT — empty is Spotify's authoritative answer (fact 25). Render side is
+  PROVEN: POSTing a canvas URL straight to /canvas flipped the Art panel to
+  video mode and the stage played it.
+- CanvasWatch.lua now needs 3 consecutive empty polls to flip video→cover
+  (a single curl hiccup was flapping a playing canvas back to cover mode).
+
+DONE — WNP FIXED: THE DLL WAS SHIPPED AS A DEBUG BUILD (see fact 43)
+- Root cause: the distributed WebNowPlaying.dll links the DEBUG CRT
+  (MSVCP140D.dll / VCRUNTIME140D.dll / ucrtbased.dll ...). Upstream bug:
+  keifufu/WebNowPlaying-Rainmeter CMakeLists.txt line 2 does plain
+  `set(CMAKE_BUILD_TYPE Debug)`, which OVERRIDES the -DCMAKE_BUILD_TYPE=Release
+  the build script passes — every release (incl. v3.0.0-alpha.5, byte-size
+  identical to our install) is a debug build. Open upstream issue #40.
+- Not fixable by installing the VC++ redist (debug CRT is never
+  redistributable) and no fixed release exists yet.
+- FIX APPLIED 2026-12-02: import-table surgery on a copy of the DLL —
+  5 runtime-DLL names renamed to release counterparts, 6 debug-only UCRT
+  symbols remapped (malloc/calloc/free/_errno), and the two
+  std::_Crt_new_delete operator new/delete IAT slots re-homed into a NEW
+  ucrtbase.dll descriptor appended in .text raw-slack (placeholder binding
+  in the MSVCP140 descriptor gets overwritten at load). PE checksum
+  recomputed. Verified: 0 unresolved imports.
+- Deployed to %APPDATA%\Rainmeter\Plugins\WebNowPlaying.dll; original kept
+  as WebNowPlaying.dll.debug-backup next to it. Patcher kept at repo
+  Tools\wnp-release-patch.py (re-runnable on any future debug-built release).
+- VERIFIED: after !RefreshApp the log shows `Plugin loaded: ...WebNowPlaying.dll`
+  and 127.0.0.1:8974 LISTENING (PID = Rainmeter). Zero ERRO/WARN after restart.
+- Real-human test remains: with Spotify running (spicetify patched), transport
+  buttons + track info + cover should now respond (webnowplaying.js connects
+  OUT to the 8974 server).
+
+DONE — WEATHER SKIN REACTIVATED
+- `!ActivateConfig 'TwinCores\Watershed\Weather' 'Weather.ini'` + !RefreshApp
+  (no brackets in CLI bangs — fact 30). Skin refreshes clean; the Load.ini
+  "not active" warnings stopped after the restart.
+
+GIT — uncommitted: Watershed.inc (NY → Your City coords, Pine Mist
+palette, layout sizes), this session's skin/Lua edits, icon re-tints,
+variables.inc (UTF-16, binary to git), Tools\wnp-release-patch.py (new).
+Commit when the user asks. NOTE: the patched WNP DLL lives OUTSIDE the repo
+(%APPDATA%\Rainmeter\Plugins) — the patcher script in Tools\ is the repo
+artifact; re-run it if the plugin is ever updated/reinstalled.
 
 ## PENDING USER TESTS
 - Clock skin: first load + real-human check (panel renders, weather fills
-  within ~15s, seconds brightness tracks load). Default location = New York -
-  user should set WeatherLat/WeatherLon/WeatherLabel in Watershed.inc.
+  within ~15s, seconds brightness tracks load). Location = Your City
+  (already set in Watershed.inc by the user, 2026-12-02).
 - OG worker in Primary: real-human click test — left-click cycles to the
   next theme (backup/tint/refresh takes ~3-5s; a 120s busy-lock guards
   double-clicks). Synthetic clicks can't test this (fact 20).
@@ -206,6 +367,77 @@ Awaiting user verdict; plates not auto-applied.
     live reposition by deactivate+reactivate (Rainmeter writes WindowX/Y to
     Rainmeter.ini on deactivate). Skin-file WindowX/WindowY are honored only
     on first-ever activation.
+38. Open-Meteo: `time` is no longer an accepted `daily=` variable (HTTP 400;
+    the date array comes back automatically). And NEVER use the regex flag
+    `U` in a WebParser RegExp — it un-greedies number captures too, so
+    "44.1" parses as "4" (single-digit temps). Use `(?si)` with lazy `.*?`
+    separators and greedy number classes.
+39. Windows lets MULTIPLE processes silently bind the same localhost port
+    (HTTPServer sets allow_reuse_address → SO_REUSEADDR). Zombie servers
+    answer with old code. Before binding a fixed local port, probe it
+    (GET /ping) and exit if something answers — canvas-bridge.py does this
+    via already_running().
+40. WNP wiring: the Rainmeter plugin is the WebSocket SERVER on
+    127.0.0.1:8974; the Spicetify webnowplaying.js connects OUT to it. No
+    listener on 8974 = plugin dead. Plugin load failure logs as
+    `Unable to load ... (error 126)` = missing dependency DLL.
+41. Spotify canvases are per track-RELEASE — the same song under two track
+    IDs can differ (one has a canvas, one doesn't). Identify unknown track
+    URIs via https://open.spotify.com/oembed?url=spotify:track:<id>.
+42. spicetify config-xpui.ini multi-extension separator is `|`
+    (semicolon fails with `Extension "a;b" not found`).
+43. WebNowPlaying-Rainmeter v3 ships DEBUG-built DLLs (CMakeLists.txt line 2
+    plain `set(CMAKE_BUILD_TYPE Debug)` overrides the CLI -D; a plain set()
+    shadows the cache) -> error 126 everywhere; debug CRT is not
+    redistributable and NO fixed release exists (upstream issue #40).
+    Debug imports are identifiable by trailing D (MSVCP140D/ucrtbased) plus
+    std::_Crt_new_delete operator new/delete and the 6 debug-only UCRT symbols.
+    Fix = import-table patch, see Tools\wnp-release-patch.py (used 2026-12-02;
+    original kept as WebNowPlaying.dll.debug-backup in %APPDATA%\Rainmeter\Plugins).
+44. PE surgery that works: import-descriptor NAME strings can be shrunk in
+    place (write shorter name + NUL); hint/name symbol strings likewise —
+    both are read as NUL-terminated strings at load. Loader reads NAMES from
+    the OriginalFirstThunk array and WRITES resolved addresses into the
+    FirstThunk (IAT) slots — IAT slot ADDRESSES are compiled into code and
+    must never move, but a NEW descriptor can point FirstThunk at existing
+    adjacent slots and overwrite an earlier descriptor's placeholder binding
+    (descriptor order = write order). Loader terminates each descriptor walk
+    on the OFT NULL, not the IAT slot. .text raw-slack zeros are mapped and
+    safe for loader-only structures. Debug-heap calls map cleanly to
+    malloc/calloc/free (extra debug args ignored on x64).
+45. "My audio is broken" triage order: (1) play a test tone and watch
+    IAudioMeterInformation peaks per ENDPOINT (pycaw; GetAllSessions only
+    covers the multimedia default) — separates engine-healthy-but-misrouted
+    from engine-dead in one step; (2) check Spotify's per-user prefs
+    `%APPDATA%\Spotify\Users\<user>-user\prefs`: `audio.device_selected`
+    pins an output INSIDE Spotify (survives app restarts, ignores the
+    Windows default) and `audio.exclusive_mode=true` pins WASAPI-exclusive
+    — user fiddling in Spotify's output picker set S/PDIF + exclusive
+    2026-12-02 and it looked like "Rainmeter broke my audio"; endpoint
+    routing is never Rainmeter's fault; (3) only then suspect the audio
+    service. Windows multimedia/console/comms defaults can DISAGREE after
+    fiddling — query all three roles. A pinned Spotify session survives
+    full app restarts until the pref is cleared (kill Spotify, edit prefs,
+    relaunch).
+
+46. NEVER launch `Rainmeter.exe --version` (or any Rainmeter.exe CLI probe)
+   while the real instance runs: the probe process does NOT exit - it hangs as
+   a second Rainmeter.exe that STEALS all subsequent CLI-bang forwarding (bangs
+   go to the newest process = the zombie; the real skin host never hears
+   them, so refreshes silently no-op). Symptom: bangs that used to work do
+   nothing and no log lines appear. Fix: `tasklist | grep Rainmeter`, kill the
+   zombie PID, re-send the bangs. Rainmeter logs nothing when it swallows a
+   bang this way.
+47. Smart App Control (SAC, Windows 11, policy VerifiedAndReputable) blocks
+   unsigned binaries it has no cloud reputation for - error 4551 "An
+   Application Control policy has blocked this file". The upstream WNP DLL
+   (unsigned but mass-distributed) passes by reputation hash; ANY locally
+   modified/patched copy is a novel unsigned hash = blocked. SAC state:
+   `Get-MpComputerStatus | Select SmartAppControlState`; evidence in event log
+   Microsoft-Windows-CodeIntegrity/Operational IDs 3033/3077. Self-signing
+   does not help (SAC requires a Microsoft Trusted Root Program CA). SAC can
+   be turned off in Windows Security > App & browser control and (per recent
+   builds) re-enabled later.
 
 ## SKILLS
 - `lumosea-theme-factory` (global): palette contract, theme-template.inc,
