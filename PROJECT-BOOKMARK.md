@@ -59,8 +59,12 @@ Rainmeter config-path stability.
   frames now live in `Frames\plain\` (bare) and `Frames\astronaut\` (space
   helmet), switched live by the `Helmet` variable and `ToggleHelmet()` in
   `brain.lua` (middle-click the koi); the choice persists in
-  `CyberKoi\@Resources\HelmetVars.inc`. Don't touch CyberKoi beyond that
-  without asking.
+  `CyberKoi\@Resources\HelmetVars.inc`.
+  (2) 2026-12-17 3D pass — art rebuilt by the parametric renderer
+  `@Resources\Scripts\render_koi.py` (numpy/Pillow, spine-curve koi with
+  traveling swim wave, 256x128 frames shown at 192x96; brain FISH_W/H and
+  ini FishW/H bumped to match). v1 pixel sets preserved in `Frames\retro\`.
+  Don't touch CyberKoi beyond that without asking.
 - Widget positions are user-dragged and persist in Rainmeter.ini — never re-force
   skeleton coordinates.
 - **Spotify Canvas pipeline is LIVE**: Spicetify extension (`canvas-bridge.js`) →
@@ -110,7 +114,23 @@ DONE — ULTRAWIDE RESCALE (see DESKTOP CHANGED above)
   kept, Accent->Accent2 at screen center). Live bands remapped. Both
   verified by window rects (Wave 3440 wide, Live 3440x1440).
 
-BLOCKED — WEBNOWPLAY DEAD AGAIN: SMART APP CONTROL
+RESOLVED — WEBNOWPLAY FULLY RESTORED (same session, after user turned SAC off)
+- User turned Smart App Control OFF (the 4551 block lifted - original SAC
+  diagnosis kept below for the record). Patched DLL loads again; 8974 back.
+- SECOND LAYER of the outage: even with the plugin up, webnowplaying.js made
+  ZERO connection attempts - its startup guard polls forever on
+  Spicetify.Platform.LibraryAPI, which no longer exists in current clients
+  (fact 48). Patched the extension (2-line fix); patched copy preserved at
+  @Resources\Scripts\webnowplaying.js.
+- Spotify had auto-updated 1.3.11 -> 1.3.13: needed `spicetify backup apply`
+  (fresh backup) + `spicetify apply`. NOTE: spicetify killed Spotify but did
+  NOT relaunch it - an orphaned child kept the old 8795 socket; killed it and
+  started Spotify.exe manually.
+- END-TO-END VERIFIED: Spotify connected to 8974; Art widget shows live
+  title/artist ("SUM TO HATE ON" / the artist), real cover art through the
+  new Lua cover gate, pause icon while playing. WNP is back after ~2 weeks.
+
+[ORIGINAL DIAGNOSIS] BLOCKED — WEBNOWPLAY: SMART APP CONTROL
 - The Dec 2 import-table patch still verifies (0 unresolved imports) but the
   DLL now fails with error 4551 = "An Application Control policy has blocked
   this file". Smart App Control is ON (enforcement, policy
@@ -121,11 +141,9 @@ BLOCKED — WEBNOWPLAY DEAD AGAIN: SMART APP CONTROL
   evaluation mode then.
 - Consequence: title/artist/transport/progress/cover in Art are dead (canvas
   video stage still works - bridge is independent and Spotify was connected).
-- OPTIONS (user decision pending): (a) turn SAC OFF (Windows Security > App &
-  Browser control; re-enablable per recent builds) -> patched DLL loads
-  again; (b) leave SAC on, wait for a signed upstream release (issue #40 still
-  open, v3.0.0-alpha.5 still latest as of 2026-12-17); (c) self-signing does
-  NOT work - SAC wants a Microsoft Trusted Root Program CA.
+- (Historical: option (a) was taken 2026-12-17 - SAC off, DLL loads again.
+  If SAC ever goes back ON, the 4551 block returns; self-signing does NOT
+  work - SAC wants a Microsoft Trusted Root Program CA.)
 
 OPEN — ROUND 16 NEXT
 - Design board for shape/glow/hover options (Track A) + theme/scene-set
@@ -428,6 +446,19 @@ Awaiting user verdict; plates not auto-applied.
    nothing and no log lines appear. Fix: `tasklist | grep Rainmeter`, kill the
    zombie PID, re-send the bangs. Rainmeter logs nothing when it swallows a
    bang this way.
+48. webnowplaying.js (Spicetify extension) has a startup guard `if
+   (!Spicetify.CosmosAsync || !Spicetify.Platform.LibraryAPI)` - LibraryAPI
+   no longer exists on current Spotify clients, so the extension polls forever
+   and NEVER opens its WebSocket (symptom: 8974 listener up, ZERO TCP
+   attempts, no error anywhere). Fix (preserved at
+   @Resources\Scripts\webnowplaying.js; re-deploy = copy to
+   %LOCALAPPDATA%\spicetify\Extensions + spicetify backup apply / apply):
+   drop LibraryAPI from the guard; wrap the single LibraryAPI.contains()
+   rating call in an existence check (rating degrades to 0). ALSO: after a
+   Spotify auto-update, plain `spicetify apply` warns version-mismatch - run
+   `spicetify backup apply` FIRST. And spicetify kills Spotify without
+   relaunching: verify Get-Process Spotify afterwards; orphaned children can
+   keep old sockets alive (kill them).
 47. Smart App Control (SAC, Windows 11, policy VerifiedAndReputable) blocks
    unsigned binaries it has no cloud reputation for - error 4551 "An
    Application Control policy has blocked this file". The upstream WNP DLL
