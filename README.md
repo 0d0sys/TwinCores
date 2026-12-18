@@ -1,8 +1,8 @@
 # Lumosea
 
-> **Name lore:** Lumosea was built as *TwinCores* — one core per AI (the Bionic
-> agent + GPT). GPT is gone and its slot is now the **Brave** card, so the suite
-> is single-core. *TwinCores* survives only as the internal folder/repo name
+> **Name lore:** Lumosea was built as *TwinCores* — one core per AI to query from each's respective widget. (the GLM 5.3
+> agent + GPT). GPT is gone and its slot is now for my Brave browser, and the rest developed organically while building. Now the suite
+> is single-core. *TwinCores* survives only as the internal folder/repo name. Rip Twin. 
 > (kept for Rainmeter config-path stability — same reason `Watershed/` persists).
 
 <p align="center">
@@ -71,7 +71,7 @@ Spicetify extension (canvas-bridge.js)          Rainmeter
 
 ## Theming
 
-Palettes live in `@Resources/Themes/palettes.json` — adding a theme is one JSON entry; the mascot click-cycle picks it up automatically. `theme-switch.py` backs up, verifies and rolls back on failure; `tint-icons.py` re-tints every icon per palette.
+Palettes live in `@Resources/Themes/palettes.json` — adding a theme is one JSON entry; the mascot click-cycle picks it up automatically. `theme-switch.py` backs up, verifies and rolls back on failure; `tint-icons.py` re-tints every icon per palette. Will roll some more themes out soon. 
 
 ## Repo layout
 
