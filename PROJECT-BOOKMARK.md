@@ -173,8 +173,21 @@ DONE — SANITIZE PASS (2026-12-18, repo is PUBLIC)
     Design/tools/*.py: __file__-relative paths.
   * Bookmark itself scrubbed: no absolute user paths, no weather coords,
     no city, no track names.
-- History was rewritten (git-filter-repo replace-text) so the OLD public
-  commits (which contained user paths + coords) are gone; force-pushed.
+- History was rewritten so the OLD public commits (which contained user
+  paths + coords) are gone; force-pushed. TWO passes needed: replace-text
+  missed everything inside UTF-16 blobs (fact 49) - second pass used an
+  encoding-aware --blob-callback; full-history dual-encoding scan = CLEAN.
+
+49. SANITIZE BLIND SPOT: git grep / filter-repo --replace-text are BYTE/LITERAL
+   tools - they MISS content in UTF-16 blobs (variables.inc, Comms.ini are
+   UTF-16 LE!). A grep that returns empty on this repo is NOT proof of clean.
+   The reliable sweep: decode every tracked blob in every commit as BOTH
+   utf-16 (BOM check) and utf-8 and regex-scan; the working script lives in
+   this session's scratchpad pattern (full-history scan). For purging, use
+   filter-repo --blob-callback (decode utf-16 -> replace -> re-encode), NOT
+   --replace-text. Also: scan for missed lines in the MIDDLE of long files -
+   head+tail dumps of variables.inc skipped lines 96-135 and a dead
+   WeatherLocation + a Telegram path survived the first pass.
 
 PUSH CHECKLIST (run before EVERY push - the repo is public)
 1. `git grep -nE "Users[\\/]YOURNAME|Latitude=|Longitude=|WeatherLat=[0-9]"
