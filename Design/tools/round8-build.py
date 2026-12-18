@@ -3,7 +3,7 @@ import os
 import numpy as np
 from PIL import Image, ImageEnhance, ImageChops, ImageFilter
 
-REPO   = r"C:\Users\YOU\Documents\Rainmeter\Skins\TwinCores\Design"
+REPO   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # <repo>/Design
 ASSETS = os.path.join(REPO, "assets")   # all r8 source photos live here now
 OUT    = os.path.join(REPO, "plates")   # writes straight into the repo
 

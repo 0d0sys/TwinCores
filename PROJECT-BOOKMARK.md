@@ -8,6 +8,16 @@ dusk forest (source) → wave crest (transition) → deep water (depth). One lig
 **LUMEN = LOAD**, drives the glow of the whole system: idle = candle, load = bonfire.
 Branding says Lumosea; internal folders keep the legacy `Watershed/` name for
 Rainmeter config-path stability.
+**SINGLE-CORE ERA (2026-12-18):** the "TwinCores" name came from the two AI
+cores it was built around — the Bionic agent (Core-Ember) + GPT (Core-Glem).
+GPT is gone; its slot is now the **Brave** browser card. One AI core remains.
+User-facing name is **Lumosea** everywhere going forward (boards, banner,
+README). `TwinCores` survives ONLY as folder/repo name + config paths
+(`TwinCores\Watershed\Core-Ember`, `Core-Glem`) — do NOT rename these without
+an explicit dedicated task: !ActivateConfig paths, Lumen.lua lists and several
+scripts hardcode them. Core-Glem orb currently shows Proton VPN state.
+Old Round 5–7 design boards keep the TwinCores title — they are historical
+archives; new boards are titled LUMOSEA.
 
 ## CURRENT STATE
 - **Theme**: currently **Pine Mist · Night** (Watershed.inc carries its palette as
@@ -89,9 +99,10 @@ Pick up here. OPEN items are the next work; the 2026-12-02 handoff below is
 older but still holds its OPEN test list.
 
 DONE — BIONIC WIDGET FIXED
-- PrimaryPath was dead (`C:\Users\YOU\.local\Bionic\Bionic.exe` gone);
-  now `C:\Users\YOU\AppData\Local\Programs\Bionic\Bionic.exe` (verified:
-  that is the running Bionic process path). Card clicks launch again.
+- PrimaryPath was dead (the old `.local` install path was gone); repointed
+  at the real Bionic install (verified: matches the running Bionic process
+  path). Card clicks launch again. Path lives in machine.inc now (see
+  SANITIZE below).
 
 DONE — TWIN CARD STATS ROWS (Round 16)
 - Primary + Secondary bottom rows rebuilt as a clean 3-column grid
@@ -127,8 +138,8 @@ RESOLVED — WEBNOWPLAY FULLY RESTORED (same session, after user turned SAC off)
   NOT relaunch it - an orphaned child kept the old 8795 socket; killed it and
   started Spotify.exe manually.
 - END-TO-END VERIFIED: Spotify connected to 8974; Art widget shows live
-  title/artist ("SUM TO HATE ON" / the artist), real cover art through the
-  new Lua cover gate, pause icon while playing. WNP is back after ~2 weeks.
+  title/artist, real cover art through the new Lua cover gate, pause icon
+  while playing. WNP is back after ~2 weeks.
 
 [ORIGINAL DIAGNOSIS] BLOCKED — WEBNOWPLAY: SMART APP CONTROL
 - The Dec 2 import-table patch still verifies (0 unresolved imports) but the
@@ -145,13 +156,42 @@ RESOLVED — WEBNOWPLAY FULLY RESTORED (same session, after user turned SAC off)
   If SAC ever goes back ON, the 4551 block returns; self-signing does NOT
   work - SAC wants a Microsoft Trusted Root Program CA.)
 
+DONE — SANITIZE PASS (2026-12-18, repo is PUBLIC)
+- The GitHub repo is PUBLIC (the old "private" note was stale). Before the
+  Round 16 push, all machine/personal data was scrubbed:
+  * NEW @Resources\machine.inc (gitignored) holds ALL machine-local values:
+    Python, all program launch paths (Bionic/Brave/Spotify/Proton/LM Studio
+    row), weather coords + label. Committed placeholder = machine.example.inc.
+    variables.inc @Includes it (nested include works; a missing file logs an
+    error but skins still load - README tells fresh installs to copy it).
+  * variables.inc: second coordinate pair (Latitude/Longitude, dead legacy)
+    and DeviceHost/IMAP block REMOVED; skeleton refreshed for the ultrawide
+    (Monitor2X=1720, DisplayWidth=3440, DisplayHeight=1440).
+  * CanvasWatch.lua: hardcoded user path -> SKIN:GetVariable('@') (the
+    suite's portable pattern). canvas-bridge-launch.py: sys.executable +
+    __file__-relative. Load.ini: #Python# instead of a hardcoded python.exe.
+    Design/tools/*.py: __file__-relative paths.
+  * Bookmark itself scrubbed: no absolute user paths, no weather coords,
+    no city, no track names.
+- History was rewritten (git-filter-repo replace-text) so the OLD public
+  commits (which contained user paths + coords) are gone; force-pushed.
+
+PUSH CHECKLIST (run before EVERY push - the repo is public)
+1. `git grep -nE "Users[\\/]YOURNAME|Latitude=|Longitude=|WeatherLat=[0-9]"
+   must come back empty on tracked files (machine.inc is gitignored).
+2. Read the bookmark diff since last push: no absolute paths, coordinates,
+   city names, account names, or track/artist names.
+3. machine.inc must NOT appear in `git status` staged files.
+4. Repo description + README must match the current hardware reality.
+
 OPEN — ROUND 16 NEXT
 - Design board for shape/glow/hover options (Track A) + theme/scene-set
-  expansion (Track C) per the agreed roadmap.
+  expansion (Track C) per the agreed roadmap. (Board delivered 2026-12-18:
+  Design\TwinCores-Round16-Board.html - awaiting user verdict.)
 - Full 3440x1440 zone relayout (WaveY currently 800 = mid-screen on the tall
   panel; Live band placement needs an eyeball pass).
-- Stray active skin: TwinCores_backup_rev5\Optional\Focus at (3140,32) - ask
-  user whether to deactivate.
+- (DONE 2026-12-18: stray TwinCores_backup_rev5 Focus skin deactivated on
+  user's go-ahead.)
 
 ## SESSION HANDOFF — 2026-12-02 MIDDAY (weather / restyle / canvas / WNP outage)
 Older context; DONE items there are real, its PENDING USER TESTS still apply.
@@ -163,8 +203,8 @@ DONE — WEATHER (both widgets)
   quantifier ungreedy, so number captures stopped at the first digit
   ("44.1" → "4"). Fixed in Clock.ini + Weather.ini: `(?si)` with lazy `.*?`
   separators, greedy numbers. Verified live vs API: 44.1F / H 47.7 / L 27.3.
-- Location already user-set: Your City (WeatherLat LATITUDE / Lon
-  LONGITUDE / label in Watershed.inc).
+- Location already user-set in the (then) Watershed.inc; now machine-local
+  in machine.inc (see SANITIZE below).
 
 DONE — WIDGET RESTYLE (Round 15)
 - Secondary (Brave) rebuilt as the TWIN of the Bionic card: same 499x464
@@ -240,7 +280,7 @@ DONE — WEATHER SKIN REACTIVATED
   (no brackets in CLI bangs — fact 30). Skin refreshes clean; the Load.ini
   "not active" warnings stopped after the restart.
 
-GIT — uncommitted: Watershed.inc (NY → Your City coords, Pine Mist
+GIT — uncommitted: Watershed.inc (weather coords user-set, Pine Mist
 palette, layout sizes), this session's skin/Lua edits, icon re-tints,
 variables.inc (UTF-16, binary to git), Tools\wnp-release-patch.py (new).
 Commit when the user asks. NOTE: the patched WNP DLL lives OUTSIDE the repo
@@ -249,8 +289,8 @@ artifact; re-run it if the plugin is ever updated/reinstalled.
 
 ## PENDING USER TESTS
 - Clock skin: first load + real-human check (panel renders, weather fills
-  within ~15s, seconds brightness tracks load). Location = Your City
-  (already set in Watershed.inc by the user, 2026-12-02).
+  within ~15s, seconds brightness tracks load). Location user-set
+  (machine.inc since the sanitize pass).
 - OG worker in Primary: real-human click test — left-click cycles to the
   next theme (backup/tint/refresh takes ~3-5s; a 120s busy-lock guards
   double-clicks). Synthetic clicks can't test this (fact 20).
@@ -285,6 +325,12 @@ ZERO nature — result is NEON DRIFT, a 100% procedural render (no photos):
 Superseded tidewater-neon / glacial-drift plates deleted; their photo sources
 still in `Design\assets\`. Photo compositor: `Design\tools\round8-build.py`
 (all Commons sources archived in `Design\assets\`).
+Feedback r3 (2026-12-18): "lowkey with slight color accents on a dark background
+maybe space" → added QUIET VOID, another 100% procedural plate:
+- `lumosea-r8-quiet-void.jpg` — near-black deep space; violet nebula whisper +
+  satellite streak (left), hairline cyan crest breathing on the seam (center),
+  warm ember orb + tiny cyan companion star (right). Lighter scrims 30/38, no
+  FX pass. Generator: `Design\tools\round8-quiet-void.py`.
 Review board: `Design\TwinCores-Round8-PlateHunt.html` (credits/licenses).
 Awaiting user verdict; plates not auto-applied.
 

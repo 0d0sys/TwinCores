@@ -1,4 +1,4 @@
-# canvas-bridge.py - TwinCores Watershed local bridge.
+# canvas-bridge.py - Lumosea local bridge (legacy internal name: TwinCores).
 # Spicetify extension (canvas-bridge.js) POSTs the current track's
 # Canvas video URL here; the Art widget's stage page (stage.html,
 # served through the WebView2 virtual host) polls GET /canvas.

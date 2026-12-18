@@ -1,4 +1,5 @@
 # ---- private / machine-local data (never commit) ----
+@Resources/machine.inc
 @Resources/Data/*
 !@Resources/Data/.gitkeep
 @Resources/messages/*

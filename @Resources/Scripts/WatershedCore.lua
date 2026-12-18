@@ -1,4 +1,4 @@
--- WatershedCore.lua - pulsing edge core for EMBER / GLEM.
+-- WatershedCore.lua - pulsing edge orbs (Core-Ember NETWORK / Core-Glem legacy slot).
 -- Pulse rate and brightness rise with LUMEN (load).
 
 local phase = 0

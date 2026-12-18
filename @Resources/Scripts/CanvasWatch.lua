@@ -27,7 +27,9 @@ local healCount = 0
 local lastHeal = 0
 local lastIdleText = nil
 
-local DATA = 'C:/Users/YOU/Documents/Rainmeter/Skins/TwinCores/@Resources/Data/'
+local DATA = ''  -- @Resources\Data, resolved in Initialize (SKIN:GetVariable('@')
+             -- is the suite's portable way to the shared @Resources folder; the
+             -- old hardcoded absolute path leaked machine details)
 
 local function logLine(...)
   local fh = io.open(DATA .. 'canvaswatch-debug.txt', 'a')
@@ -63,6 +65,7 @@ local function setIdleText(text)
 end
 
 function Initialize()
+  DATA = (SKIN:GetVariable('@') or '') .. 'Data/'
   lastState = -1
   missRun = 0
   staleTicks = 0

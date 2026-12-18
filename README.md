@@ -1,39 +1,53 @@
-# TwinCores — Lumosea
+# Lumosea
+
+> **Name lore:** Lumosea was built as *TwinCores* — one core per AI (the Bionic
+> agent + GPT). GPT is gone and its slot is now the **Brave** card, so the suite
+> is single-core. *TwinCores* survives only as the internal folder/repo name
+> (kept for Rainmeter config-path stability — same reason `Watershed/` persists).
 
 <p align="center">
-  <img src="Design/brand/repo-banner.png" alt="TwinCores — Lumosea" width="100%">
+  <img src="Design/brand/repo-banner.png" alt="Lumosea" width="100%">
   <br>
   <img src="Design/brand/repo-desktop.gif" alt="Lumosea live desktop — Spotify canvas, orbs, gauges, agenda, waveform" width="100%">
 </p>
 
 **A Rainmeter desktop suite built around one idea:** **a sea of light for your desktop**.
-A single 3840×1080 scene spans both screens — dusk forest (source) → wave crest (transition) → deep water (depth). Work lives upstream, everything ambient lives downstream, and one light level — **LUMEN = LOAD** — drives the glow of the entire system: idle is a candle, load is a bonfire.
+The scene flows across your screen — dusk forest (source) → wave crest (transition) → deep water (depth). Work lives at the source, everything ambient lives downstream, and one light level — **LUMEN = LOAD** — drives the glow of the entire system: idle is a candle, load is a bonfire.
 
 ## The world
 
-| Zone | Monitor | Meaning |
-|---|---|---|
-| Forest (source) | M1 left | Primary program: **Bionic** — the AI workspace at the source of the light |
-| Crest (transition) | M1 → M2 | The wave — audio waveform runs the full 3840px width, low frequencies on the forest half, high on the deep half |
-| Deep (depth) | M2 | Secondary: **Brave**, Art (Spotify), Weather, Comms |
+| Zone | Meaning |
+|---|---|
+| Forest (source) | Your primary program — the AI workspace at the source of the light |
+| Crest (transition) | The wave — a 128-band realtime audio waveform, low frequencies at the source, high in the deep |
+| Deep (depth) | Browser, Spotify, weather, comms — everything ambient |
 
-**Palette:** Pine Mist · Night (teal accents on near-black green glass). Hot-switchable alternates ship in the theme set.
+Built and run on a single 3440×1440 display; the zone skeleton (`variables.inc`) adapts to other layouts (the forest/deep split rides your screen's midpoint).
+
+**Themes:** hot-switchable at a click — the worker mascot on the Primary card cycles palettes (backup, icon re-tint, rollback — all automatic). Pine Mist · Night, Neon Abyss, Glacial Drift and Obsidian Ember ship in the set.
 
 ## The widgets (sources live under `Watershed/` — folder name kept for Rainmeter config-path stability)
 
 | Widget | What it does |
 |---|---|
-| **Primary** | Bionic launcher + load ring (LUMEN=LOAD), CPU/RAM/NET stats, uptime, disk, mascot |
-| **Secondary** | Brave — twin ring card, click the shield to launch |
+| **Primary** | AI-workspace launcher + LUMEN load ring, CPU/RAM/NET stats, uptime, disk, mascot (click = cycle theme) |
+| **Secondary** | Your browser as the twin card — same geometry, same pulse |
 | **Clock** | Time, date and live weather (Open-Meteo, no API key) — the seconds readout glows with LUMEN = LOAD |
-| **Art** | Spotify: big album art, transport controls, progress — and when the track has one, the **Canvas video plays right in the widget** (see pipeline below) |
+| **Art** | Spotify: album art, transport, progress — and when the track has one, the **Canvas video plays right in the widget** (see pipeline below) |
 | **Agenda** | Sapline: one horizontal strand — done events dim to the left, next event brightest, NOW marker slides forward. Click-and-type inline; supports dates (`10/27`, `+3`, `tomorrow`, times) |
 | **Weather** | Standalone Open-Meteo card: current temp + condition, today's high/low, 3-day forecast row — right-click to change location |
 | **System** | Three realtime dial gauges: CPU / RAM / DISK |
-| **Core-Ember / Core-Glem** | Edge orbs: live NETWORK state + speeds / Proton VPN tunnel state |
+| **Core-Ember / Core-Glem** | Edge orbs (legacy twin-core slots, names kept for config-path stability): live NETWORK state + speeds / VPN tunnel state |
 | **Live** | Ambient layer: fireflies in the forest, flow streaks at the crest, plankton in the deep, one traveling pulse — all driven by system load |
 | **Wave** | 128-band realtime audio waveform across the full desktop |
 | **Load** | Hidden hub: smooths CPU/RAM into the LUMEN level and broadcasts it to every skin every second |
+| **Comms** | Mail / drive / folder rows + quick-launch links |
+
+## Setup
+
+1. **Requirements:** [Rainmeter](https://www.rainmeter.net) 4.5+, plugins **WebNowPlaying (Redux)**, **WebView2** (NSTechBytes), **RunCommand**, **AudioLevel**; fonts Rajdhani + Chakra Petch. Optional: [Spicetify](https://spicetify.app) for Canvas videos.
+2. **Copy `@Resources/machine.example.inc` → `@Resources/machine.inc`** and edit it: your Python path (`pythonw.exe`), your program launch paths (primary workspace, browser, Spotify, VPN), and your weather location (lat/lon/label — right-clicking the Clock or Weather card opens this file). Without `machine.inc` the suite still renders, but launch buttons, the theme switcher and the weather location won't be configured.
+3. Load the skins from `Watershed\`, drag them home. Positions persist in `Rainmeter.ini`.
 
 ## Spotify Canvas pipeline (`@Resources/Canvas`, `@Resources/Scripts/canvas-bridge.*`)
 
@@ -48,27 +62,31 @@ Spicetify extension (canvas-bridge.js)          Rainmeter
 - The extension resolves the canvas via track metadata or a hand-rolled protobuf request to `spclient /canvaz-cache/v0/canvases`, and pushes the playable URL to the local bridge.
 - The Art widget's WebView2 stage polls the bridge, crossfades videos, click = play/pause.
 - No canvas for a track (many have none)? The big album cover shows instead — that's correct behavior.
-- Requires: [Spicetify](https://spicetify.app) with `canvas-bridge.js` in Extensions + `spicetify config extensions canvas-bridge.js && spicetify apply`.
+- Requires: `canvas-bridge.js` in Spicetify's Extensions + `spicetify config extensions canvas-bridge.js && spicetify apply`.
+
+### Two upstream gotchas (the repo carries patches for both)
+
+- **WebNowPlaying v3 ships debug-built DLLs** → error 126 on machines without Visual Studio ([upstream issue #40](https://github.com/keifufu/WebNowPlaying-Rainmeter/issues/40)). `Tools/wnp-release-patch.py` rewrites the import table to release-CRT equivalents and can be re-run on any future debug-built release.
+- **`webnowplaying.js` waits forever on `Spicetify.Platform.LibraryAPI`**, which current Spotify clients no longer expose — the extension silently never connects. The repo ships a patched copy at `@Resources/Scripts/webnowplaying.js`; copy it into Spicetify's `Extensions` folder (details in `PROJECT-BOOKMARK.md` fact 48).
+
+## Theming
+
+Palettes live in `@Resources/Themes/palettes.json` — adding a theme is one JSON entry; the mascot click-cycle picks it up automatically. `theme-switch.py` backs up, verifies and rolls back on failure; `tint-icons.py` re-tints every icon per palette.
 
 ## Repo layout
 
 ```
-Watershed/            the suite (internal folder name; one skin per folder —
-                      this Rainmeter build enforces one active skin per config)
+Watershed/            the suite (one skin per folder — this Rainmeter build
+                      enforces one active skin per config)
 Comms/                communications widget (mail / drive / quick links)
 @Resources/           shared theme, scripts, icons, canvas pipeline
 Design/               final desktop plates + brand assets
 PROJECT-BOOKMARK.md   project state & hard-won technical facts — start here
 ```
 
-## Requirements
-
-- [Rainmeter](https://www.rainmeter.net) 4.5+
-- Plugins: WebNowPlaying (Redux), WebView2 (NSTechBytes), RunCommand, AudioLevel
-- Optional: Spicetify for Canvas videos
-
 ## Notes
 
-- Runtime state (agenda CSV, memos, canvas logs) lives in `@Resources/Data/` and is **not** tracked.
+- Runtime state (agenda CSV, canvas logs) lives in `@Resources/Data/` and is **not** tracked.
+- Machine-local values (launch paths, python, weather location) live in `@Resources/machine.inc` — gitignored, never committed.
 - `@Resources/Scripts/tint-icons.py` re-tints all icon assets after a palette switch — run it if you change the theme.
 - Design/engineering notes live in [PROJECT-BOOKMARK.md](PROJECT-BOOKMARK.md).

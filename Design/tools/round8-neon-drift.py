@@ -3,7 +3,7 @@ import os, math, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageChops, ImageEnhance
 
-OUT = r"C:\Users\YOU\Documents\Rainmeter\Skins\TwinCores\Design\plates"
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "plates")
 os.makedirs(OUT, exist_ok=True)
 
 W, H = 3840, 1080

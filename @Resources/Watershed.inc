@@ -40,16 +40,11 @@ LivePulseHalo=255,186,105
 HeaderFont=Rajdhani
 DataFont=Chakra Petch
 
-; --- Programs (locked: PRIMARY Bionic, SECONDARY Brave) ---
+; --- Programs (locked roles: PRIMARY = the AI workspace, SECONDARY = Brave) ---
+; All launch PATHS live in @Resources\machine.inc (gitignored, machine-local).
+; Fresh installs: copy machine.example.inc to machine.inc and edit it.
 PrimaryLabel=BIONIC
-PrimaryPath=C:\Users\YOU\AppData\Local\Programs\Bionic\Bionic.exe
 SecondaryLabel=BRAVE
-SecondaryPath=C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe
-; Round 14: Store version uninstalled; official desktop client now at
-; the standard %APPDATA% location (spotify: protocol may still resolve
-; to the removed Store app, so launch the exe directly)
-SpotifyPath=C:\Users\YOU\AppData\Roaming\Spotify\Spotify.exe
-ProtonVPNPath=C:\Program Files\Proton\VPN\ProtonVPN.Launcher.exe
 
 ; --- Skeleton: monitor 1 = the source (forest / work) ---
 PrimX=(#Monitor1X#+538)
@@ -82,10 +77,8 @@ ClockX=(#Monitor1X#+1240)
 ClockY=(#Monitor1Y#+36)
 ClockW=510
 ClockH=285
-; Open-Meteo has no key; set your own coordinates + label here
-WeatherLat=LATITUDE
-WeatherLon=LONGITUDE
-WeatherLabel=Your City
+; Weather (Open-Meteo, no API key): WeatherLat / WeatherLon / WeatherLabel
+; are machine-local - they live in @Resources\machine.inc
 
 ; --- Skeleton: monitor 2 = the depth (secondary / art / memos) ---
 SecX=(#Monitor2X#+1152)
