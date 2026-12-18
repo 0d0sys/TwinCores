@@ -1,8 +1,8 @@
 # Lumosea
 
-> **Name lore:** Lumosea was built as *TwinCores* — one core per AI to query from each's respective widget. (the GLM 5.3
-> agent + GPT). GPT is gone and its slot is now for my Brave browser, and the rest developed organically while building. Now the suite
-> is single-core. *TwinCores* survives only as the internal folder/repo name. Rip Twin. 
+>  **Name lore:** Lumosea was built as *TwinCores* — one core per AI to query and interact with through an integrated desktop widget. (GLM 5.3
+> agent + GPT 6). I decided against the two as I primarily used one and its slot is now for my Brave browser. The rest developed organically while building with the initial goal in mind being to eliminate clutter and have my go to tools within reach.  No icons all over the screen just the essentials, go to agent, diagnostic gauges, music player, browser, time, date, weather in form of widgets and a few other little features. 
+> is single-core (rip twin) with GLM 5.3 being my current go to. *TwinCores* survives only as the internal folder/repo name. 
 > (kept for Rainmeter config-path stability — same reason `Watershed/` persists).
 
 <p align="center">
