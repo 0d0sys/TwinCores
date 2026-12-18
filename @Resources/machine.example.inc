@@ -16,7 +16,8 @@ SecondaryPath=C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe
 SpotifyPath=C:\Users\YOU\AppData\Roaming\Spotify\Spotify.exe
 ProtonVPNPath=C:\Program Files\Proton\VPN\ProtonVPN.Launcher.exe
 
-; Comms row 20 (any launcher you want in the last slot)
+; Comms app rows (any machine-local launchers you want in those slots)
+App11Path=C:\Path\To\Telegram.exe
 App20Path=C:\Path\To\App.exe
 
 ; Weather location (Open-Meteo, no API key)
